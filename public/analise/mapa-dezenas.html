@@ -432,6 +432,35 @@
                 color: var(--number-off-text);
             }
 
+            /*
+             * Modo claro: mesmo padrão da grade da home (/css/grade-dezenas.css).
+             *   não sorteada → fundo --cor-loteria-clara, borda e número --cor-loteria-numero
+             *   sorteada     → fundo e borda --cor-loteria-numero, número branco
+             * --cor-loteria-numero tem ≥ 4,5:1 sobre a clara e com branco nas 8 loterias.
+             * Sem !important: o estilo inline de "Cores das Bolas" (aplicarCoresBolas)
+             * continua vencendo. O modo escuro segue com as regras acima.
+             */
+            html:not([data-theme="dark"]) .numero-cell.nao-sorteado {
+                background: var(--cor-loteria-clara);
+                border: 1.5px solid var(--cor-loteria-numero);
+                color: var(--cor-loteria-numero);
+            }
+
+            html:not([data-theme="dark"]) .numero-cell.sorteado {
+                background: var(--cor-loteria-numero);
+                border: 1.5px solid var(--cor-loteria-numero);
+                color: #ffffff;
+            }
+
+            /* Coluna "Concurso" no claro: a cor original não dá contraste em
+               Timemania, +Milionária e Lotomania sobre o branco */
+            html:not([data-theme="dark"])
+                #tbody-mapa
+                tr:not(.linha-estatistica)
+                td:first-child {
+                color: var(--cor-loteria-numero);
+            }
+
             .loading {
                 text-align: center;
                 padding: 60px 20px;
