@@ -33,6 +33,7 @@
     // getDay(): 0 = domingo ... 6 = sábado
     // Regras: dezenaMin/dezenaMax = universo; sorteadas = dezenas por sorteio;
     // apostaMin/apostaMax = quantidade de dezenas que um jogo pode ter.
+    // colunasGrade = colunas da grade estilo volante (gradeDezenasHTML).
     const LOTERIAS = {
         lotofacil: {
             slug: "lotofacil",
@@ -43,6 +44,7 @@
             cor: "#930089",
             dezenaMin: 1,
             dezenaMax: 25,
+            colunasGrade: 5,
             sorteadas: 15,
             sorteios: 1,
             apostaMin: 15,
@@ -59,6 +61,7 @@
             cor: "#209869",
             dezenaMin: 1,
             dezenaMax: 60,
+            colunasGrade: 10,
             sorteadas: 6,
             sorteios: 1,
             apostaMin: 6,
@@ -74,6 +77,7 @@
             cor: "#260085",
             dezenaMin: 1,
             dezenaMax: 80,
+            colunasGrade: 10,
             sorteadas: 5,
             sorteios: 1,
             apostaMin: 5,
@@ -90,6 +94,8 @@
             cor: "#F78100",
             dezenaMin: 0, // 00 a 99 (a Caixa devolve "00", gravado como 0)
             dezenaMax: 99,
+            colunasGrade: 10,
+            gradeZeroNoFim: true, // volante da Caixa: 01–99 e o 00 na última célula
             sorteadas: 20,
             sorteios: 1,
             apostaMin: 50,
@@ -105,6 +111,7 @@
             cor: "#A61324",
             dezenaMin: 1,
             dezenaMax: 50,
+            colunasGrade: 10,
             sorteadas: 6,
             sorteios: 2, // banco: dezenas_1 e dezenas_2
             apostaMin: 6,
@@ -120,6 +127,7 @@
             cor: "#00FF48",
             dezenaMin: 1,
             dezenaMax: 80,
+            colunasGrade: 10,
             sorteadas: 7,
             sorteios: 1,
             apostaMin: 10,
@@ -137,6 +145,7 @@
             cor: "#CB852B",
             dezenaMin: 1,
             dezenaMax: 31,
+            colunasGrade: 10,
             sorteadas: 7,
             sorteios: 1,
             apostaMin: 7,
@@ -153,6 +162,7 @@
             cor: "#6BCCEF",
             dezenaMin: 1,
             dezenaMax: 50,
+            colunasGrade: 10,
             sorteadas: 6,
             sorteios: 1,
             apostaMin: 6,
@@ -166,6 +176,7 @@
                 sorteados: 2,
                 apostaMin: 2,
                 apostaMax: 6,
+                colunasGrade: 6,
             },
             diasSorteio: [3, 6],
         },
@@ -355,6 +366,39 @@
             return `R$ ${(v / 1000).toLocaleString("pt-BR", { minimumFractionDigits: 0, maximumFractionDigits: 1 })} mil`;
         }
         return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    // ========== GRADE (estilo volante) ==========
+
+    /**
+     * HTML de uma grade com todas as dezenas da loteria, marcando as sorteadas.
+     * Função pura: só monta a string (o CSS fica em /css/grade-dezenas.css).
+     *   tipo "dezenas" → dezenaMin..dezenaMax (Lotomania: 01–99 e o 00 no fim, como no volante)
+     *   tipo "trevos"  → extra.min..extra.max (só +Milionária; nas outras devolve "")
+     * aria-hidden: a fileira de bolinhas ao lado já leva a informação para o leitor de tela.
+     */
+    function gradeDezenasHTML(valor, sorteadas, opcoes = {}) {
+        const loteria = obter(valor);
+        if (!loteria) return "";
+        const trevos = opcoes.tipo === "trevos";
+        const faixa = trevos ? loteria.extra : loteria;
+        if (trevos && (!faixa || faixa.tipo !== "trevos")) return "";
+
+        const min = trevos ? faixa.min : faixa.dezenaMin;
+        const max = trevos ? faixa.max : faixa.dezenaMax;
+        const colunas = faixa.colunasGrade || 10;
+
+        const numeros = [];
+        for (let n = min; n <= max; n++) numeros.push(n);
+        if (!trevos && loteria.gradeZeroNoFim && numeros[0] === 0) numeros.push(numeros.shift());
+
+        const marcadas = new Set((sorteadas || []).map(Number));
+        const celulas = numeros
+            .map((n) => {
+                return `<span class="grade-celula${marcadas.has(n) ? " sorteada" : ""}">${formatarDezena(n)}</span>`;
+            })
+            .join("");
+        return `<div class="grade-dezenas${trevos ? " trevos" : ""}" style="--colunas: ${colunas}" aria-hidden="true">${celulas}</div>`;
     }
 
     // ========== REGRAS DE PREMIAÇÃO ==========
@@ -627,6 +671,30 @@
         return { fundo, texto: "#ffffff" };
     }
 
+    // --cor-loteria-clara: fonte única (aplicarTema e corNumero usam a mesma cor)
+    function corClara(loteria) {
+        return misturar(loteria.cor, "#ffffff", 0.85);
+    }
+
+    // Texto pequeno (números da grade) precisa de 4,5:1 sobre --cor-loteria-clara (WCAG AA)
+    const CONTRASTE_MINIMO_NUMERO = 4.5;
+
+    /**
+     * Cor dos números NÃO sorteados da grade (--cor-loteria-numero): a cor da loteria,
+     * escurecida só o necessário para ter 4,5:1 sobre --cor-loteria-clara.
+     */
+    function corNumero(valor) {
+        const loteria = obter(valor) || LOTERIAS[LOTERIA_PADRAO];
+        const clara = corClara(loteria);
+        let cor = loteria.cor;
+        let peso = 0;
+        while (contraste(cor, clara) < CONTRASTE_MINIMO_NUMERO && peso < 1) {
+            peso = Math.round((peso + 0.01) * 100) / 100;
+            cor = misturar(loteria.cor, "#000000", peso);
+        }
+        return cor;
+    }
+
     // "da Lotofácil", "do Dia de Sorte"; com "em": "na Quina", "no Dia de Sorte"
     function comArtigo(valor, preposicao = "de") {
         const loteria = obter(valor);
@@ -641,10 +709,11 @@
         const raiz = document.documentElement;
         raiz.setAttribute("data-loteria", loteria.slug);
         raiz.style.setProperty("--cor-loteria", loteria.cor);
-        raiz.style.setProperty("--cor-loteria-clara", misturar(loteria.cor, "#ffffff", 0.85));
+        raiz.style.setProperty("--cor-loteria-clara", corClara(loteria));
         raiz.style.setProperty("--cor-loteria-escura", misturar(loteria.cor, "#000000", 0.25));
         raiz.style.setProperty("--cor-loteria-fundo", cores.fundo);
         raiz.style.setProperty("--cor-loteria-texto", cores.texto);
+        raiz.style.setProperty("--cor-loteria-numero", corNumero(loteria.slug));
     }
 
     window.Loterias = {
@@ -671,6 +740,7 @@
         normalizarTime,
         conferir,
         formatarPremio,
+        gradeDezenasHTML,
         statusConcurso,
         proximoSorteio,
         corTexto,
