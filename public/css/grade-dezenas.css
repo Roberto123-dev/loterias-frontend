@@ -1,0 +1,58 @@
+/*
+ * Grade de dezenas estilo volante (HTML gerado por Loterias.gradeDezenasHTML em /js/loterias.js).
+ * Cores vêm do tema da loteria ativa (aplicarTema):
+ *   não sorteada → fundo --cor-loteria-clara, borda e número --cor-loteria-numero
+ *   sorteada     → fundo e borda --cor-loteria-numero, número branco
+ * --cor-loteria-numero é escurecida até 4,5:1 sobre a clara; com branco dá ≥ 4,9:1 nas 8 loterias
+ * (a borda usa a mesma cor para o contorno ficar visível também na Timemania e na +Milionária).
+ * Trevos (+Milionária): verde #2e7d32, o mesmo das bolinhas de trevo.
+ * --colunas vem inline no HTML (style="--colunas: N").
+ */
+.grade-dezenas {
+    --colunas: 10;
+    display: grid;
+    grid-template-columns: repeat(var(--colunas), minmax(0, 1fr));
+    gap: 4px;
+    max-width: calc(var(--colunas) * 44px); /* não vira um painel gigante no desktop */
+    margin-bottom: 10px;
+}
+
+.grade-celula {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    border: 1.5px solid var(--cor-loteria-numero);
+    border-radius: 6px; /* quadrado arredondado: diferente da bolinha */
+    background: var(--cor-loteria-clara);
+    color: var(--cor-loteria-numero);
+    font-weight: 700;
+    font-size: clamp(0.65rem, 2.6vw, 0.9rem);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+}
+
+.grade-celula.sorteada {
+    background: var(--cor-loteria-numero);
+    border-color: var(--cor-loteria-numero);
+    color: #ffffff;
+}
+
+/* Trevos da +Milionária */
+.grade-dezenas.trevos .grade-celula {
+    border-color: #2e7d32;
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.grade-dezenas.trevos .grade-celula.sorteada {
+    background: #2e7d32;
+    color: #ffffff;
+}
+
+@media (max-width: 400px) {
+    .grade-dezenas {
+        gap: 3px;
+    }
+}

@@ -57,6 +57,7 @@
 
         <link rel="stylesheet" href="/css/tema-loteria.css" />
         <link rel="stylesheet" href="/css/menu-lateral.css" />
+        <link rel="stylesheet" href="/css/grade-dezenas.css" />
 
         <style>
             * {
@@ -457,6 +458,13 @@
                 }
             }
 
+            /* Celular estreito: mais espaço para a grade de dezenas (10 colunas) */
+            @media (max-width: 400px) {
+                .destaque-corpo {
+                    padding: 16px 14px;
+                }
+            }
+
         </style>
     </head>
 
@@ -563,16 +571,25 @@
                     .join("");
             }
 
+            // Grade estilo volante (aria-hidden) + fileira de bolinhas logo abaixo.
+            // Sem gradeDezenasHTML (loterias.js antigo em cache), mostra só as bolinhas.
+            function gradeEBolasHTML(loteria, dezenas, opcoes = {}) {
+                const grade = typeof Loterias.gradeDezenasHTML === "function"
+                    ? Loterias.gradeDezenasHTML(loteria.slug, dezenas, opcoes)
+                    : "";
+                return `${grade}<div class="bolas">${bolasHTML(dezenas, opcoes.tipo === "trevos" ? "trevo" : "")}</div>`;
+            }
+
             function sorteiosHTML(loteria, resultado) {
                 if (loteria.sorteios === 2) {
                     return `
-                <div><div class="rotulo-sorteio">1º sorteio</div><div class="bolas">${bolasHTML(resultado.dezenas)}</div></div>
-                <div><div class="rotulo-sorteio">2º sorteio</div><div class="bolas">${bolasHTML(resultado.dezenas_2)}</div></div>`;
+                <div><div class="rotulo-sorteio">1º sorteio</div>${gradeEBolasHTML(loteria, resultado.dezenas)}</div>
+                <div><div class="rotulo-sorteio">2º sorteio</div>${gradeEBolasHTML(loteria, resultado.dezenas_2)}</div>`;
                 }
-                let html = `<div class="bolas">${bolasHTML(resultado.dezenas)}</div>`;
+                let html = `<div>${gradeEBolasHTML(loteria, resultado.dezenas)}</div>`;
                 const extra = loteria.extra;
                 if (extra && extra.tipo === "trevos" && (resultado.trevos || []).length) {
-                    html += `<div><div class="rotulo-sorteio">${extra.rotulo}</div><div class="bolas">${bolasHTML(resultado.trevos, "trevo")}</div></div>`;
+                    html += `<div><div class="rotulo-sorteio">${extra.rotulo}</div>${gradeEBolasHTML(loteria, resultado.trevos, { tipo: "trevos" })}</div>`;
                 } else if (extra && resultado[extra.campo]) {
                     // texto vindo da Caixa: escapar
                     html += `<div class="extra-concurso">${extra.rotulo}: ${escapeHtml(resultado[extra.campo])}</div>`;

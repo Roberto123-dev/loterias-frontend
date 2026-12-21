@@ -9,6 +9,8 @@
  * --cor-loteria-fundo   fundo de elementos COM texto (= --cor-loteria, ou escurecido até o
  *                       texto branco ter 3:1 — ex.: Lotomania)
  * --cor-loteria-texto   texto sobre --cor-loteria-fundo
+ * --cor-loteria-numero  números não sorteados da grade (cor da loteria escurecida até
+ *                       4,5:1 sobre --cor-loteria-clara — ex.: Timemania, Lotomania)
  * --fundo-pagina        fundo neutro claro das páginas (a cor da loteria se destaca)
  */
 :root {
@@ -18,4 +20,5 @@
     --cor-loteria-escura: #6e0067;
     --cor-loteria-fundo: #930089;
     --cor-loteria-texto: #ffffff;
+    --cor-loteria-numero: #930089;
 }
