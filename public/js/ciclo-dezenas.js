@@ -115,8 +115,6 @@ function mudarLoteria() {
 // CICLO
 // ===============================
 async function carregarCiclo() {
-    if (!verificarAutenticacao()) return;
-
     const limit = document.getElementById("qtd-concursos").value;
     const tbody = document.getElementById("tbody-ciclo");
 
