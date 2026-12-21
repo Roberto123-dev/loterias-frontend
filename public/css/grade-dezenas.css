@@ -51,6 +51,23 @@
     color: #ffffff;
 }
 
+/*
+ * Texto das dezenas para leitor de tela (a grade é aria-hidden). Oculto visualmente;
+ * com .visivel aparece normalmente (fallback quando Loterias.gradeDezenasHTML não existe).
+ */
+.grade-sr:not(.visivel) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
 @media (max-width: 400px) {
     .grade-dezenas {
         gap: 3px;
