@@ -273,7 +273,7 @@
                     card.innerHTML = `
             <div class="card-header">
               <span>Concurso #${resultado.concurso}</span>
-              <span>${resultado.data || ""}</span>
+              <span>${Loterias.formatarData(resultado.data_sorteio) || ""}</span>
             </div>
 
             ${gradeComTextoHTML(dezenas, trevos)}
