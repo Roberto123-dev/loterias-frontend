@@ -260,7 +260,8 @@
 
                 resultados.forEach((resultado) => {
                     const dezenas = (resultado.dezenas || []).map(Number);
-                    const mesSorte = resultado.mes_sorte || "Não informado";
+                    // "3", "Março" e "Mar&ccedil;o" no banco → nome do mês (normalizarMes)
+                    const mesSorte = Loterias.normalizarMes(resultado.mes_sorte) || "Não informado";
 
                     const card = document.createElement("div");
                     card.className = "card-concurso";
