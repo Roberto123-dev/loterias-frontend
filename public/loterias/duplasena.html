@@ -141,32 +141,18 @@
             }
 
             .card-concurso:first-child {
-                border: 2px solid #a61324;
+                border: 2px solid var(--cor-loteria-numero);
             }
 
-            .grid-50 {
-                display: grid;
-                grid-template-columns: repeat(10, minmax(0, 1fr));
-                gap: 6px;
+            /* Grade estilo volante (/css/grade-dezenas.css): centralizada no card */
+            .card-concurso .grade-dezenas {
+                margin-inline: auto;
             }
 
-            .dezena {
-                aspect-ratio: 1 / 1;
-                border-radius: 10px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                font-size: 0.85rem;
-                font-weight: bold;
-                background: #eee;
-                color: #666;
-                border-style: solid;
-                border-width: 1px;
-            }
-
-            .dezena.sorteada {
-                background: #a61324;
-                color: #fff;
+            /* Dentro do .sorteio-bloco (flex em coluna), margin auto impede o stretch:
+               sem width a grade encolheria para o tamanho do conteúdo */
+            .sorteio-bloco .grade-dezenas {
+                width: 100%;
             }
 
             .sorteio-bloco {
@@ -188,6 +174,7 @@
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" />
         <link rel="stylesheet" href="/css/tema-loteria.css" />
         <link rel="stylesheet" href="/css/menu-lateral.css" />
+        <link rel="stylesheet" href="/css/grade-dezenas.css" />
     </head>
 
     <body>
@@ -223,7 +210,8 @@
         </div>
 
         <script>
-            const ENDPOINT = "/duplasena";
+            const SLUG = "duplasena";
+            const ENDPOINT = `/${SLUG}`;
 
             const LIMITE = 10;
 
@@ -261,18 +249,15 @@
                 }
             }
 
-            function gerarGrid(dezenasSorteadas) {
-                let html = "";
-
-                for (let i = 1; i <= 50; i++) {
-                    html += `
-            <div class="dezena ${dezenasSorteadas.includes(i) ? "sorteada" : ""}">
-              ${String(i).padStart(2, "0")}
-            </div>
-          `;
-                }
-
-                return html;
+            // Grade estilo volante (aria-hidden) + texto das dezenas para leitor de tela.
+            // Sem gradeDezenasHTML (loterias.js antigo em cache), o texto fica visível.
+            // Dupla Sena: uma grade e um texto por sorteio (rotulo = "1º sorteio" / "2º sorteio").
+            function gradeComTextoHTML(dezenas, rotulo) {
+                const lista = Array.isArray(dezenas) ? dezenas : [];
+                const temGrade = typeof Loterias.gradeDezenasHTML === "function";
+                const grade = temGrade ? Loterias.gradeDezenasHTML(SLUG, lista) : "";
+                const texto = lista.map((d) => Loterias.formatarDezena(d)).join(", ");
+                return `${grade}<p class="grade-sr${temGrade ? "" : " visivel"}">${rotulo}: ${texto}</p>`;
             }
 
             function renderizarCards(resultados) {
@@ -281,7 +266,7 @@
                 container.innerHTML = "";
 
                 resultados.forEach((resultado) => {
-                    const dezenas1 = (resultado.dezenas_1 || []).map(Number);
+                    const dezenas1 = (resultado.dezenas_1 || resultado.dezenas || []).map(Number);
                     const dezenas2 = (resultado.dezenas_2 || []).map(Number);
 
                     const card = document.createElement("div");
@@ -290,21 +275,17 @@
                     card.innerHTML = `
             <div class="card-header">
               <span>Concurso #${resultado.concurso}</span>
-              <span>${resultado.data || ""}</span>
+              <span>${Loterias.formatarData(resultado.data_sorteio) || ""}</span>
             </div>
 
             <div class="sorteio-bloco">
               <div class="sorteio-titulo">1º Sorteio</div>
-              <div class="grid-50">
-                ${gerarGrid(dezenas1)}
-              </div>
+              ${gradeComTextoHTML(dezenas1, "1º sorteio")}
             </div>
 
             <div class="sorteio-bloco" style="margin-top:12px">
               <div class="sorteio-titulo">2º Sorteio</div>
-              <div class="grid-50">
-                ${gerarGrid(dezenas2)}
-              </div>
+              ${gradeComTextoHTML(dezenas2, "2º sorteio")}
             </div>
           `;
 
