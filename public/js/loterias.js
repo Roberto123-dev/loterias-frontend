@@ -194,7 +194,9 @@
         "maismilionaria",
     ];
 
-    // Ferramentas que dependem da loteria ativa (recebem ?loteria=<slug>)
+    // Ferramentas que dependem da loteria ativa (recebem ?loteria=<slug>).
+    // apenas: [slugs] = só existe nessas loterias; nas outras nem aparece (ver ferramentasDa).
+    // Menu e home listam por ferramentasDa(slug), não por FERRAMENTAS.
     const FERRAMENTAS = [
         { id: "inicio", nome: "Início", icone: "bi-house-fill", url: "/index.html" },
         { id: "conferir", nome: "Conferir Jogo", icone: "bi-check-circle-fill", url: "/analise/conferir.html" },
@@ -203,6 +205,7 @@
         { id: "estatisticas", nome: "Estatísticas", icone: "bi-calculator-fill", url: "/analise/estatisticas.html" },
         { id: "analise-dezenas", nome: "Análise de Dezenas", icone: "bi-graph-up", url: "/analise/analise-dezenas.html" },
         { id: "analise-combinacoes", nome: "Análise de Combinações", icone: "bi-bullseye", url: "/analise/analise-combinacoes.html" },
+        { id: "duques", nome: "Tabela dos Duques", icone: "bi-table", url: "/analise/tabela-duques.html", apenas: ["lotofacil"] },
     ];
 
     // Itens globais do menu (não dependem da loteria ativa)
@@ -305,9 +308,18 @@
 
     // ========== FERRAMENTAS ==========
 
+    // Ferramentas que existem para a loteria (sem "apenas" = todas). As de EM_BREVE continuam
+    // na lista: o menu e a home é que as mostram desabilitadas.
+    function ferramentasDa(slug) {
+        const s = normalizarSlug(slug) || ativaAtual;
+        return FERRAMENTAS.filter((f) => !f.apenas || f.apenas.includes(s));
+    }
+
     function suporta(slug, ferramentaId) {
         const s = normalizarSlug(slug);
         if (!s) return false;
+        const f = FERRAMENTAS.find((x) => x.id === ferramentaId);
+        if (f && f.apenas && !f.apenas.includes(s)) return false;
         return !(EM_BREVE[s] || []).includes(ferramentaId);
     }
 
@@ -726,6 +738,7 @@
         normalizarSlug,
         ativa,
         definirAtiva,
+        ferramentasDa,
         suporta,
         urlFerramenta,
         urlComLoteria,
