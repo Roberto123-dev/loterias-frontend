@@ -664,7 +664,11 @@
             function renderizarAtalhos(loteria) {
                 document.getElementById("titulo-atalhos").textContent =
                     `Ferramentas ${Loterias.comArtigo(loteria.slug)}`;
-                document.getElementById("atalhos-grid").innerHTML = Loterias.FERRAMENTAS
+                // loterias.js antigo em cache não tem ferramentasDa: usa a lista completa
+                const ferramentas = Loterias.ferramentasDa
+                    ? Loterias.ferramentasDa(loteria.slug)
+                    : Loterias.FERRAMENTAS;
+                document.getElementById("atalhos-grid").innerHTML = ferramentas
                     .filter((f) => f.id !== "inicio")
                     .map((f) => {
                         if (!Loterias.suporta(loteria.slug, f.id)) {

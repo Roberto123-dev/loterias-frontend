@@ -72,7 +72,9 @@
         const slug = ativa.slug;
         let marcouAtivo = false;
 
-        const ferramentas = L.FERRAMENTAS.map((f) => {
+        // loterias.js antigo em cache não tem ferramentasDa: usa a lista completa
+        const listaFerramentas = L.ferramentasDa ? L.ferramentasDa(slug) : L.FERRAMENTAS;
+        const ferramentas = listaFerramentas.map((f) => {
             const html = itemFerramenta(f, slug, marcouAtivo);
             if (html.includes('aria-current="page"')) marcouAtivo = true;
             return html;

@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="pt-BR" class="com-menu-lateral">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tabela dos Duques - Lotofácil</title>
+
+    <!-- Config global -->
+    <script src="/js/config.js"></script>
+    <script src="/js/loterias.js"></script>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" />
+
+    <!-- Cores: só variáveis. Da loteria: tema-loteria.css. Neutras (--bs-*): Bootstrap. -->
+    <style>
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--fundo-pagina);
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .topo {
+            background: var(--bs-body-bg);
+            padding: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid var(--bs-border-color);
+        }
+
+        .topo h1 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0;
+            font-size: 18px;
+            color: var(--cor-loteria-numero);
+        }
+
+        .conteudo {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 10px;
+        }
+
+        .cartao {
+            background: var(--bs-body-bg);
+            border: 1px solid var(--bs-border-color);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .botao {
+            display: inline-block;
+            padding: 10px 18px;
+            border: 1px solid var(--cor-loteria-fundo);
+            border-radius: 8px;
+            background: var(--cor-loteria-fundo);
+            color: var(--cor-loteria-texto);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .botao:hover {
+            opacity: 0.9;
+        }
+
+        /* Filtros */
+        .filtros {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .filtros label {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .filtros select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--bs-border-color);
+            border-radius: 8px;
+            background: var(--bs-body-bg);
+            color: var(--bs-body-color);
+            font-size: 1rem;
+        }
+
+        .atalhos-intervalo {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            font-size: 0.9rem;
+        }
+
+        .atalhos-intervalo button {
+            min-width: 44px;
+            min-height: 40px;
+            padding: 6px 12px;
+            border: 1px solid var(--cor-loteria-numero);
+            border-radius: 20px;
+            background: var(--cor-loteria-clara);
+            color: var(--cor-loteria-numero);
+            font-weight: 600;
+        }
+
+        .atalhos-intervalo button[aria-pressed="true"] {
+            background: var(--cor-loteria-fundo);
+            color: var(--cor-loteria-texto);
+        }
+
+        .botao:focus-visible,
+        .filtros select:focus-visible,
+        .atalhos-intervalo button:focus-visible {
+            outline: 3px solid var(--cor-loteria-escura);
+            outline-offset: 2px;
+        }
+
+        /* Resumo e legenda */
+        .resumo {
+            margin: 0 0 4px;
+            font-weight: 600;
+        }
+
+        .legenda {
+            margin: 0 0 12px;
+            font-size: 0.875rem;
+            color: var(--bs-secondary-color);
+        }
+
+        /* Tabela: larguras fixas para caber em 360px sem rolagem lateral */
+        .tabela-duques {
+            width: 100%;
+            table-layout: fixed;
+            border-collapse: collapse;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .tabela-duques th,
+        .tabela-duques td {
+            padding: 8px 6px;
+            text-align: center;
+        }
+
+        .tabela-duques thead th {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            background: var(--cor-loteria-fundo);
+            color: var(--cor-loteria-texto);
+            font-size: 0.9rem;
+        }
+
+        .tabela-duques tbody tr {
+            border-bottom: 1px solid var(--bs-border-color);
+        }
+
+        .tabela-duques .col-duque {
+            width: 18%;
+        }
+
+        .tabela-duques .col-vezes,
+        .tabela-duques .col-falharam {
+            width: 16%;
+        }
+
+        .duque {
+            color: var(--cor-loteria-numero);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .frequencia {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .barra {
+            flex: 1;
+            height: 12px;
+            overflow: hidden;
+            border-radius: 6px;
+            background: var(--cor-loteria-clara);
+        }
+
+        .barra span {
+            display: block;
+            height: 100%;
+            background: var(--cor-loteria-numero);
+        }
+
+        .frequencia-valor {
+            min-width: 3.6em;
+            text-align: right;
+        }
+
+        .mostrar-todas {
+            margin-top: 14px;
+            text-align: center;
+        }
+
+        /* Carregando, erro e "só para a Lotofácil" */
+        .estado {
+            text-align: center;
+        }
+
+        .estado p:last-child {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 768px) {
+            .filtros {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .filtros .campo-ordem {
+                grid-column: 1 / -1;
+            }
+
+            .atalhos-intervalo span {
+                flex-basis: 100%;
+            }
+
+            .cartao {
+                padding: 12px;
+            }
+
+            /* A tabela encosta nas bordas; o recuo da 1ª coluna livra a aba do menu */
+            .cartao-tabela {
+                padding: 12px 0;
+            }
+
+            .cartao-tabela .resumo,
+            .cartao-tabela .legenda {
+                padding: 0 12px;
+            }
+
+            .tabela-duques th,
+            .tabela-duques td {
+                padding: 9px 4px;
+            }
+
+            .tabela-duques .col-duque {
+                width: 25%;
+            }
+
+            .tabela-duques .col-vezes {
+                width: 17%;
+            }
+
+            .tabela-duques .col-falharam {
+                width: 22%;
+            }
+
+            .tabela-duques th:first-child,
+            .tabela-duques td:first-child {
+                padding-left: 28px;
+            }
+
+            .tabela-duques thead th {
+                font-size: 0.8rem;
+            }
+
+            .frequencia {
+                gap: 6px;
+            }
+        }
+    </style>
+    <!-- Menu lateral compartilhado + tema da loteria ativa -->
+    <link rel="stylesheet" href="/css/tema-loteria.css" />
+    <link rel="stylesheet" href="/css/menu-lateral.css" />
+</head>
+
+<body>
+    <aside class="sidebar" id="sidebar">
+        <script src="/js/menu-lateral.js"></script>
+    </aside>
+
+    <header class="topo">
+        <h1><i class="bi bi-table" aria-hidden="true"></i>Tabela dos Duques</h1>
+        <a href="/index.html" class="botao" title="Voltar" aria-label="Voltar para o início">
+            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+        </a>
+    </header>
+
+    <main class="conteudo">
+        <!-- Outra loteria ativa -->
+        <section class="cartao estado" id="aviso-loteria" hidden>
+            <p><strong>Disponível só para a Lotofácil</strong></p>
+            <p>A Tabela dos Duques ainda não existe para a loteria escolhida.</p>
+            <p><button type="button" class="botao" id="btn-usar-lotofacil">Trocar para a Lotofácil</button></p>
+        </section>
+
+        <!-- Carregando / erro -->
+        <section class="cartao estado" id="estado" role="status" hidden>
+            <p id="estado-texto"></p>
+            <p><button type="button" class="botao" id="btn-tentar" hidden>Tentar de novo</button></p>
+        </section>
+
+        <div id="ferramenta" hidden>
+            <section class="cartao" aria-label="Filtros">
+                <div class="filtros">
+                    <div>
+                        <label for="concurso-inicial">Do concurso</label>
+                        <select id="concurso-inicial"></select>
+                    </div>
+                    <div>
+                        <label for="concurso-final">ao concurso</label>
+                        <select id="concurso-final"></select>
+                    </div>
+                    <div class="campo-ordem">
+                        <label for="ordem">Ordem</label>
+                        <select id="ordem">
+                            <option value="mais-sorteadas" selected>Mais sorteadas</option>
+                            <option value="menos-sorteadas">Menos sorteadas</option>
+                            <option value="por-dezena">Por dezena</option>
+                            <option value="mais-falharam">Mais falharam</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="atalhos-intervalo" id="atalhos-intervalo" role="group" aria-label="Últimos concursos">
+                    <span>Últimos:</span>
+                    <button type="button" data-ultimos="10" aria-pressed="false">10</button>
+                    <button type="button" data-ultimos="25" aria-pressed="false">25</button>
+                    <button type="button" data-ultimos="50" aria-pressed="false">50</button>
+                    <button type="button" data-ultimos="100" aria-pressed="false">100</button>
+                    <button type="button" data-ultimos="500" aria-pressed="false">500</button>
+                </div>
+            </section>
+
+            <section class="cartao cartao-tabela" aria-label="Resultado">
+                <p class="resumo" id="resumo" role="status"></p>
+                <p class="legenda">
+                    <strong>Vezes:</strong> as duas dezenas saíram juntas.
+                    <strong>Falharam:</strong> nenhuma das duas saiu.
+                    Quando sai só uma, o concurso não entra em nenhuma das duas colunas.
+                </p>
+                <table class="tabela-duques">
+                    <caption class="visually-hidden">Duplas de dezenas da Lotofácil no intervalo escolhido</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col" class="col-duque">Duque</th>
+                            <th scope="col" class="col-vezes">Vezes</th>
+                            <th scope="col" class="col-falharam">Falharam</th>
+                            <th scope="col">% de vezes</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-duques"></tbody>
+                </table>
+                <p class="mostrar-todas">
+                    <button type="button" class="botao" id="btn-mostrar-todas"></button>
+                </p>
+            </section>
+        </div>
+    </main>
+
+    <script src="/js/escape-html.js"></script>
+    <script src="/js/tabela-duques.js"></script>
+</body>
+
+</html>
