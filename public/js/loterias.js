@@ -206,6 +206,7 @@
         { id: "analise-dezenas", nome: "Análise de Dezenas", icone: "bi-graph-up", url: "/analise/analise-dezenas.html" },
         { id: "analise-combinacoes", nome: "Análise de Combinações", icone: "bi-bullseye", url: "/analise/analise-combinacoes.html" },
         { id: "duques", nome: "Tabela dos Duques", icone: "bi-table", url: "/analise/tabela-duques.html", apenas: ["lotofacil"] },
+        { id: "sequencias", nome: "Sequências e Saltos", icone: "bi-bar-chart-steps", url: "/analise/tabela-sequencias.html", apenas: ["lotofacil"] },
     ];
 
     // Itens globais do menu (não dependem da loteria ativa)
