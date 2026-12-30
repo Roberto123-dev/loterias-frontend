@@ -101,6 +101,11 @@
             font-size: 1rem;
         }
 
+        /* No escuro, a borda dos cartões é fraca demais para um campo (3:1) */
+        html[data-bs-theme="dark"] .filtros select {
+            border-color: var(--input-borda);
+        }
+
         .atalhos-intervalo {
             display: flex;
             flex-wrap: wrap;
