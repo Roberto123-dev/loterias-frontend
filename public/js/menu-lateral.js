@@ -40,6 +40,30 @@
         return normalizarCaminho(url) === caminhoAtual;
     }
 
+    // ========== BOTÃO CLARO / ESCURO ==========
+
+    // Só em página com data-tema-pronto. loterias.js antigo em cache não tem alternarTema: sem botão
+    const temBotaoTema =
+        typeof L.alternarTema === "function" && typeof L.paginaTemTema === "function" && L.paginaTemTema();
+
+    const BOTAO_TEMA = `
+                <button type="button" class="menu-item" data-acao="tema">
+                    <i class="bi" aria-hidden="true"></i>
+                    <span class="menu-texto"></span>
+                </button>`;
+
+    // O rótulo diz o que o clique faz. Atualiza no lugar (sem render) para não perder o foco
+    function atualizarBotaoTema() {
+        const botao = sidebar.querySelector('[data-acao="tema"]');
+        if (!botao) return;
+        const escuro = L.temaAtual() === "escuro";
+        const texto = escuro ? "Modo claro" : "Modo escuro";
+        botao.querySelector("i").className = `bi ${escuro ? "bi-sun-fill" : "bi-moon-stars-fill"}`;
+        botao.querySelector(".menu-texto").textContent = texto;
+        botao.setAttribute("aria-label", texto); // com o menu recolhido o texto fica oculto
+        botao.title = texto;
+    }
+
     // ========== RENDER ==========
 
     function itemFerramenta(f, slug, jaMarcouAtivo) {
@@ -125,12 +149,13 @@
                 ${globais}
             </nav>
 
-            <div class="menu-rodape">
+            <div class="menu-rodape${temBotaoTema ? " com-tema" : ""}">${temBotaoTema ? BOTAO_TEMA : ""}
                 <a href="${INSTAGRAM_URL}" target="_blank" rel="noopener" class="link-instagram" title="Instagram">
                     <i class="bi bi-instagram"></i>
                     <span>@roberto.loteria</span>
                 </a>
             </div>`;
+        atualizarBotaoTema();
     }
 
     // ========== SELETOR ==========
@@ -225,6 +250,9 @@
             case "recolher":
                 toggleSidebar();
                 return;
+            case "tema":
+                L.alternarTema(); // não fecha o menu no celular: dá para ver o resultado e desfazer
+                return;
             case "seletor": {
                 // Recolhido: expande o menu antes de abrir a lista
                 if (document.documentElement.classList.contains("menu-recolhido")) {
@@ -252,6 +280,7 @@
 
     // A loteria pode ser trocada também pela própria página (ex.: <select> da ferramenta)
     document.addEventListener("loteria-ativa-mudou", render);
+    document.addEventListener("tema-mudou", atualizarBotaoTema);
 
     render();
 })();

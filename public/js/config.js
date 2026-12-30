@@ -32,7 +32,7 @@ console.log("━━━━━━━━━━━━━━━━━━━━━━�
 // LIMPEZA DO LOGIN ANTIGO
 // ============================================
 // O site não tem mais login: apaga as chaves que o login antigo gravava.
-// Só estas três — as demais (loteriaAtiva, temaMapaDezenas, estatisticasMapa,
+// Só estas três — as demais (loteriaAtiva, tema, temaMapaDezenas, estatisticasMapa,
 // conferencia_jogo, resultadoCombinacoes, metaCombinacoes, coresBolas_*) são das ferramentas.
 ["token", "usuario", "plano"].forEach((chave) => {
   try {

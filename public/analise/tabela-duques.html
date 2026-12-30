@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" class="com-menu-lateral">
+<html lang="pt-BR" class="com-menu-lateral" data-tema-pronto>
 
 <head>
     <meta charset="UTF-8" />
@@ -66,6 +66,11 @@
             color: var(--cor-loteria-texto);
             font-weight: 600;
             text-decoration: none;
+        }
+
+        /* No escuro, o fundo da Lotofácil quase some no cartão: a borda clareada o destaca */
+        html[data-bs-theme="dark"] .botao {
+            border-color: var(--cor-loteria-destaque);
         }
 
         .botao:hover {
