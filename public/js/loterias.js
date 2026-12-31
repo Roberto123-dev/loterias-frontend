@@ -368,13 +368,19 @@
         return String(Number(n)).padStart(2, "0");
     }
 
-    // R$ 6,0 milhões / R$ 850 mil / R$ 1.234,56; sem valor → "—"
+    // R$ 1,0 bilhão / R$ 6,0 milhões / R$ 850 mil / R$ 1.234,56; sem valor → "—"
     function formatarPremio(valor) {
         const v = Number(valor) || 0;
         if (v <= 0) return "—";
-        if (v >= 1000000) {
-            return `R$ ${(v / 1000000).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} milhões`;
-        }
+        // Uma casa decimal; singular enquanto o número exibido é menor que 2 ("1,5 milhão")
+        const emGrandeza = (grandeza, singular, plural) => {
+            const n = Math.round(v / (grandeza / 10)) / 10;
+            const texto = n.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+            return `R$ ${texto} ${n < 2 ? singular : plural}`;
+        };
+        // 999,95 milhões já arredonda para 1,0 bilhão
+        if (v >= 999950000) return emGrandeza(1000000000, "bilhão", "bilhões");
+        if (v >= 1000000) return emGrandeza(1000000, "milhão", "milhões");
         if (v >= 1000) {
             return `R$ ${(v / 1000).toLocaleString("pt-BR", { minimumFractionDigits: 0, maximumFractionDigits: 1 })} mil`;
         }
