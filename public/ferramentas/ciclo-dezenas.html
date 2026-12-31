@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" class="com-menu-lateral">
+<html lang="pt-BR" class="com-menu-lateral" data-tema-pronto>
 
 <head>
     <meta charset="UTF-8" />
@@ -58,6 +58,11 @@
             margin: 0;
         }
 
+        /* "-- Selecione uma loteria --" */
+        h1.sem-loteria {
+            color: #667eea;
+        }
+
         .btn-voltar {
             padding: 12px 24px;
             background: #667eea;
@@ -83,7 +88,7 @@
 
         /* Controles */
         .controles-container {
-            background: white;
+            background: var(--fundo-card, #ffffff);
             border-radius: 5px;
             padding: 25px;
             margin-bottom: 20px;
@@ -160,7 +165,7 @@
         }
 
         .tabela-container {
-            background: #fff;
+            background: var(--fundo-card, #ffffff);
             border-radius: 5px;
             padding: 15px;
             overflow-x: auto;
@@ -211,10 +216,51 @@
         }
 
         .resumo {
-            background: #fff;
+            background: var(--fundo-card, #ffffff);
             border-radius: 5px;
             padding: 15px;
             margin-top: 15px;
+        }
+
+        /* ============= MODO ESCURO ============= */
+        html[data-bs-theme="dark"] body {
+            color: var(--texto);
+        }
+
+        html[data-bs-theme="dark"] header {
+            background: var(--fundo-card);
+        }
+
+        html[data-bs-theme="dark"] h1:not(.sem-loteria) {
+            color: var(--cor-loteria-numero);
+        }
+
+        html[data-bs-theme="dark"] .form-group label {
+            color: var(--texto);
+        }
+
+        html[data-bs-theme="dark"] .form-group select {
+            background: var(--input-fundo);
+            color: var(--texto);
+            border-color: var(--input-borda);
+        }
+
+        html[data-bs-theme="dark"] .form-group select:focus {
+            border-color: var(--cor-loteria-destaque);
+        }
+
+        /* O fundo de Quina, Lotofácil e Dupla Sena quase some no cartão */
+        html[data-bs-theme="dark"] .btn-atualizar {
+            box-shadow: 0 0 0 1px var(--cor-loteria-destaque);
+        }
+
+        html[data-bs-theme="dark"] th,
+        html[data-bs-theme="dark"] td {
+            border-color: var(--tabela-linha);
+        }
+
+        html[data-bs-theme="dark"] tr.fim-ciclo {
+            background: #453808;
         }
     </style>
     <!-- Menu lateral compartilhado + tema da loteria ativa -->

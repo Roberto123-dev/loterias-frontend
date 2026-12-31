@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-tema-pronto>
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -160,7 +160,7 @@
 
             /* ===== Padrão claro do site; o logo fica numa faixa escura (os logos foram feitos para fundo escuro) ===== */
             .card-banca {
-                background: #fff;
+                background: var(--fundo-card, #ffffff);
                 box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
             }
 
@@ -169,17 +169,41 @@
             }
 
             .nome-banca {
-                color: #1e1e2e;
+                color: var(--texto-forte, #1e1e2e);
             }
 
             .descricao-banca {
-                color: #4b5563;
+                color: var(--texto-suave, #4b5563);
             }
 
             .btn-acessar {
                 margin-top: 10px;
                 background: #2c3e50;
                 color: #fff;
+            }
+
+            /* ============= MODO ESCURO ============= */
+            html[data-bs-theme="dark"] .aviso-terceiros {
+                background: #3a1f0d;
+                border-color: #ea580c;
+                color: #fdba74;
+            }
+
+            html[data-bs-theme="dark"] .aviso-carregando {
+                color: var(--texto);
+            }
+
+            html[data-bs-theme="dark"] .card-banca {
+                box-shadow: var(--sombra);
+            }
+
+            /* A faixa do logo e o botão têm quase a cor do cartão */
+            html[data-bs-theme="dark"] .logo-banca {
+                border-bottom: 1px solid var(--borda);
+            }
+
+            html[data-bs-theme="dark"] .btn-acessar {
+                box-shadow: 0 0 0 1px var(--input-borda);
             }
 
         </style>

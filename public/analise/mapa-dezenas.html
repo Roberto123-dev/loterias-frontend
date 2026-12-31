@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" class="com-menu-lateral">
+<html lang="pt-BR" class="com-menu-lateral" data-tema-pronto>
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -23,29 +23,14 @@
                 box-sizing: border-box;
             }
 
+            /* Só o que é próprio do Mapa; o resto vem de /css/tema-loteria.css */
             :root {
-                --cor-loteria: #667eea;
-                --titulo-loteria-cor: var(--cor-loteria);
-                --bg-body: var(--fundo-pagina, #f3f4f6);
                 --bg-header: #f5f5f5;
-                --card-bg: #ffffff;
                 --card-border: rgba(0, 0, 0, 0.08);
-
-                --text-primary: #1f2937;
-                --text-secondary: #4b5563;
-                --text-muted: #6b7280;
-
-                --input-bg: #ffffff;
-                --input-border: #d1d5db;
-
                 --table-border: #d1d5db;
-                --row-hover: #f8f9fa;
 
                 --info-bg: #f0f4ff;
                 --info-text: #556070;
-
-                --number-off-bg: #e1e1e1;
-                --number-off-text: #999999;
 
                 --stats-bg: #f3f4f6;
                 --stats-label: #1f2937;
@@ -60,57 +45,35 @@
                 --temp-text: #1f2937;
 
                 --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-
-                --cores-check-border: #d1d5db;
-                --cores-check-bg: #ffffff;
             }
 
-            html[data-theme="dark"] {
-                --bg-body: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
-                --bg-header: #111827;
-                --card-bg: #111827;
-                --card-border: rgba(255, 255, 255, 0.08);
+            html[data-bs-theme="dark"] {
+                --bg-header: var(--fundo-card);
+                --card-border: var(--borda);
+                --table-border: var(--borda);
 
-                --titulo-loteria-cor: #ffffff;
+                --info-bg: var(--fundo-suave);
+                --info-text: var(--texto-suave);
 
-                --text-primary: #f3f4f6;
-                --text-secondary: #d1d5db;
-                --text-muted: #9ca3af;
-
-                --input-bg: #0f172a;
-                --input-border: #374151;
-
-                --table-border: #273244;
-                --row-hover: #172132;
-
-                --info-bg: #172554;
-                --info-text: #dbeafe;
-
-                --number-off-bg: #1f2937;
-                --number-off-text: #94a3b8;
-
-                --stats-bg: #1f2937;
-                --stats-label: #f9fafb;
+                --stats-bg: var(--fundo-suave);
+                --stats-label: var(--texto-forte);
 
                 --selected-col-header-bg: #fde68a;
                 --selected-col-header-text: #3b2f00;
-                --selected-col-bg: #4b3d09;
+                --selected-col-bg: #453808;
 
                 --temp-q: #7f1d3f;
                 --temp-m: #7c5b12;
                 --temp-f: #0c4a6e;
                 --temp-text: #f9fafb;
 
-                --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-
-                --cores-check-border: #4b5563;
-                --cores-check-bg: #1f2937;
+                --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
             }
 
             body {
                 font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-                background: var(--bg-body);
-                color: var(--text-primary);
+                background: var(--fundo-pagina);
+                color: var(--texto);
                 min-height: 100vh;
                 padding: 0;
                 margin: 0;
@@ -146,7 +109,6 @@
                 gap: 10px;
             }
 
-            .btn-tema,
             .btn-voltar {
                 width: 48px;
                 height: 48px;
@@ -157,17 +119,6 @@
                 border-radius: 8px;
                 text-decoration: none;
                 transition: all 0.3s ease;
-            }
-
-            .btn-tema {
-                background: var(--card-bg);
-                color: var(--text-primary);
-                border: 1px solid var(--card-border);
-                cursor: pointer;
-            }
-
-            .btn-tema:hover {
-                background: var(--row-hover);
             }
 
             .btn-voltar {
@@ -193,13 +144,26 @@
 
             h1 {
                 font-size: 2rem;
-                color: var(--cor-loteria-cor);
+                color: var(--cor-loteria);
                 margin: 0;
+            }
+
+            /* "-- Selecione uma loteria --" */
+            h1.sem-loteria {
+                color: #667eea;
+            }
+
+            html[data-bs-theme="dark"] h1:not(.sem-loteria) {
+                color: var(--cor-loteria-numero);
+            }
+
+            html[data-bs-theme="dark"] h1:not(.sem-loteria) i {
+                color: var(--cor-loteria-destaque);
             }
 
             /* Controles */
             .controles-container {
-                background: var(--card-bg);
+                background: var(--fundo-card);
                 border: 1px solid var(--card-border);
                 border-radius: 5px;
                 padding: 25px;
@@ -227,16 +191,16 @@
             .form-group label {
                 font-size: 0.95rem;
                 font-weight: 600;
-                color: var(--text-primary);
+                color: var(--texto);
             }
 
             .form-group select {
                 padding: 12px;
-                border: 2px solid var(--input-border);
+                border: 2px solid var(--input-borda);
                 border-radius: 8px;
                 font-size: 1rem;
-                background: var(--input-bg);
-                color: var(--text-primary);
+                background: var(--input-fundo);
+                color: var(--texto);
                 transition:
                     border-color 0.3s,
                     background 0.3s,
@@ -265,6 +229,21 @@
                 opacity: 0.9;
             }
 
+            /* No escuro, o fundo de Quina, Lotofácil e Dupla Sena quase some no cartão */
+            html[data-bs-theme="dark"] .btn-atualizar {
+                box-shadow: 0 0 0 1px var(--cor-loteria-destaque);
+            }
+
+            html[data-bs-theme="dark"] .form-group select:focus,
+            html[data-bs-theme="dark"] .cores-bolas-label:hover,
+            html[data-bs-theme="dark"] .cores-bolas-label.ativo {
+                border-color: var(--cor-loteria-destaque);
+            }
+
+            html[data-bs-theme="dark"] #chk-cores-bolas {
+                accent-color: var(--cor-loteria-destaque);
+            }
+
             /* ===== CORES DAS BOLAS - Checkbox ===== */
             .cores-bolas-wrapper {
                 display: none;
@@ -282,8 +261,8 @@
                 user-select: none;
                 padding: 8px 14px;
                 border-radius: 8px;
-                border: 2px solid var(--cores-check-border);
-                background: var(--cores-check-bg);
+                border: 2px solid var(--input-borda);
+                background: var(--input-fundo);
                 transition:
                     border-color 0.25s,
                     background 0.25s,
@@ -300,7 +279,7 @@
                 background: color-mix(
                     in srgb,
                     var(--cor-loteria, #667eea) 8%,
-                    var(--cores-check-bg)
+                    var(--input-fundo)
                 );
             }
 
@@ -315,7 +294,7 @@
             .cores-bolas-texto {
                 font-weight: 600;
                 font-size: 0.9rem;
-                color: var(--text-primary);
+                color: var(--texto);
                 transition: color 0.25s;
             }
 
@@ -335,7 +314,7 @@
 
             /* Tabela */
             .tabela-container {
-                background: var(--card-bg);
+                background: var(--fundo-card);
                 border: 1px solid var(--card-border);
                 border-radius: 5px;
                 padding: 15px;
@@ -384,7 +363,7 @@
             }
 
             tbody tr:hover {
-                background: var(--row-hover);
+                background: var(--tabela-hover);
             }
 
             tbody td {
@@ -392,19 +371,12 @@
                 text-align: center;
                 border: 1px solid var(--table-border);
                 font-size: 0.85rem;
-                color: var(--text-primary);
+                color: var(--texto);
             }
 
             tbody td:first-child {
                 font-weight: 600;
                 color: var(--cor-loteria, #667eea);
-            }
-
-            html[data-theme="dark"]
-                #tbody-mapa
-                tr:not(.linha-estatistica)
-                td:first-child {
-                color: #f78100;
             }
 
             .numero-cell {
@@ -422,43 +394,42 @@
                     color 0.25s ease;
             }
 
-            .numero-cell.sorteado {
-                background: var(--cor-loteria-fundo, var(--cor-loteria, #667eea));
-                color: var(--cor-loteria-texto, white);
-            }
-
-            .numero-cell.nao-sorteado {
-                background: var(--number-off-bg);
-                color: var(--number-off-text);
-            }
-
             /*
-             * Modo claro: mesmo padrão da grade da home (/css/grade-dezenas.css).
+             * Mesmo padrão da grade da home (/css/grade-dezenas.css), nos dois temas:
              *   não sorteada → fundo --cor-loteria-clara, borda e número --cor-loteria-numero
-             *   sorteada     → fundo e borda --cor-loteria-numero, número branco
-             * --cor-loteria-numero tem ≥ 4,5:1 sobre a clara e com branco nas 8 loterias.
+             *   sorteada     → fundo e borda --cor-loteria-numero, número --cor-loteria-numero-texto
+             * --cor-loteria-numero tem ≥ 4,5:1 sobre a clara e com o texto nas 8 loterias.
              * Sem !important: o estilo inline de "Cores das Bolas" (aplicarCoresBolas)
-             * continua vencendo. O modo escuro segue com as regras acima.
+             * continua vencendo.
              */
-            html:not([data-theme="dark"]) .numero-cell.nao-sorteado {
+            .numero-cell.nao-sorteado {
                 background: var(--cor-loteria-clara);
                 border: 1.5px solid var(--cor-loteria-numero);
                 color: var(--cor-loteria-numero);
             }
 
-            html:not([data-theme="dark"]) .numero-cell.sorteado {
+            .numero-cell.sorteado {
                 background: var(--cor-loteria-numero);
                 border: 1.5px solid var(--cor-loteria-numero);
-                color: #ffffff;
+                color: var(--cor-loteria-numero-texto, #ffffff);
             }
 
-            /* Coluna "Concurso" no claro: a cor original não dá contraste em
-               Timemania, +Milionária e Lotomania sobre o branco */
-            html:not([data-theme="dark"])
-                #tbody-mapa
-                tr:not(.linha-estatistica)
-                td:first-child {
+            /* "Cores das Bolas" no escuro: sem contorno, a preta e a marrom somem no cartão.
+               O [style] é a cor inline posta por aplicarCoresBolas. */
+            html[data-bs-theme="dark"] .numero-cell.sorteado[style*="background"],
+            html[data-bs-theme="dark"] .cores-preview span {
+                outline: 1px solid #a1a1aa;
+            }
+
+            /* Coluna "Concurso": a cor original não dá contraste em Timemania, +Milionária
+               e Lotomania sobre o branco, nem em Quina, Lotofácil e Dupla Sena no escuro */
+            #tbody-mapa tr:not(.linha-estatistica) td:first-child {
                 color: var(--cor-loteria-numero);
+            }
+
+            /* Linha sob o mouse no escuro: a cor da loteria cairia para até 3,9:1 */
+            html[data-bs-theme="dark"] #tbody-mapa tr:not(.linha-estatistica):hover td:first-child {
+                color: var(--texto);
             }
 
             .loading {
@@ -466,6 +437,10 @@
                 padding: 60px 20px;
                 color: var(--cor-loteria, #667eea);
                 font-size: 1.3rem;
+            }
+
+            html[data-bs-theme="dark"] .loading {
+                color: var(--cor-loteria-numero);
             }
 
             .loading::after {
@@ -597,16 +572,6 @@
             </h1>
 
             <div class="header-actions">
-                <button
-                    type="button"
-                    class="btn-tema"
-                    id="btn-tema"
-                    onclick="alternarTema()"
-                    title="Ativar modo noturno"
-                >
-                    <i class="bi bi-moon-stars-fill"></i>
-                </button>
-
                 <a href="/index.html" class="btn-voltar" title="Voltar">
                     <i class="bi bi-arrow-left"></i>
                 </a>
@@ -718,35 +683,30 @@
                     min: 1,
                     max: 60,
                     endpoint: "/megasena",
-                    cor: "#209869",
                 },
                 lotofacil: {
                     nome: "Lotofácil",
                     min: 1,
                     max: 25,
                     endpoint: "/lotofacil",
-                    cor: "#930089",
                 },
                 quina: {
                     nome: "Quina",
                     min: 1,
                     max: 80,
                     endpoint: "/quina",
-                    cor: "#260085",
                 },
                 lotomania: {
                     nome: "Lotomania",
                     min: 0,
                     max: 99,
                     endpoint: "/lotomania",
-                    cor: "#F78100",
                 },
                 duplasena: {
                     nome: "Dupla-Sena",
                     min: 1,
                     max: 50,
                     endpoint: "/duplasena",
-                    cor: "#A61324",
                     doisSorteios: true,
                 },
                 timemania: {
@@ -754,21 +714,18 @@
                     min: 1,
                     max: 80,
                     endpoint: "/timemania",
-                    cor: "#00FF48",
                 },
                 diadasorte: {
                     nome: "Dia de Sorte",
                     min: 1,
                     max: 31,
                     endpoint: "/diadasorte",
-                    cor: "#CB852B",
                 },
                 maismilionaria: {
                     nome: "+Milionária",
                     min: 1,
                     max: 50,
                     endpoint: "/maismilionaria",
-                    cor: "#6BCCEF",
                 },
             };
 
@@ -811,10 +768,6 @@
                 }
 
                 loteriaAtual = LOTERIAS_CONFIG[loteriaId];
-                document.documentElement.style.setProperty(
-                    "--cor-loteria",
-                    loteriaAtual.cor,
-                );
 
                 if (icones[loteriaId]) iconeLoteria.src = icones[loteriaId];
 
@@ -897,52 +850,15 @@
                 });
             }
 
-            // ===== TEMA =====
-            function aplicarTema(tema) {
-                document.documentElement.setAttribute("data-theme", tema);
-                const btnTema = document.getElementById("btn-tema");
-                if (btnTema) {
-                    if (tema === "dark") {
-                        btnTema.innerHTML = `<i class="bi bi-sun-fill"></i>`;
-                        btnTema.title = "Ativar modo claro";
-                    } else {
-                        btnTema.innerHTML = `<i class="bi bi-moon-stars-fill"></i>`;
-                        btnTema.title = "Ativar modo noturno";
-                    }
-                }
-                localStorage.setItem("temaMapaDezenas", tema);
-                atualizarTituloLoteria();
-            }
-
-            function alternarTema() {
-                const temaAtual =
-                    document.documentElement.getAttribute("data-theme") ||
-                    "light";
-                aplicarTema(temaAtual === "dark" ? "light" : "dark");
-            }
-
+            // Cores do título: h1 e h1.sem-loteria no CSS
             function atualizarTituloLoteria() {
                 const titulo = document.getElementById("titulo-loteria");
-                const temaAtual =
-                    document.documentElement.getAttribute("data-theme") ||
-                    "light";
                 if (!titulo) return;
 
-                if (!loteriaAtual) {
-                    const corTexto =
-                        temaAtual === "dark" ? "#ffffff" : "#667eea";
-                    titulo.innerHTML = `
-                        <i class="bi bi-bar-chart-fill" style="color:#667eea;"></i>
-                        <span style="color:${corTexto};">Mapa das Dezenas</span>
-                    `;
-                    return;
-                }
-
-                const corTexto =
-                    temaAtual === "dark" ? "#ffffff" : loteriaAtual.cor;
+                titulo.classList.toggle("sem-loteria", !loteriaAtual);
                 titulo.innerHTML = `
-                    <i class="bi bi-bar-chart-fill" style="color:${loteriaAtual.cor};"></i>
-                    <span style="color:${corTexto};">Mapa das Dezenas - ${loteriaAtual.nome}</span>
+                    <i class="bi bi-bar-chart-fill"></i>
+                    <span>Mapa das Dezenas${loteriaAtual ? ` - ${loteriaAtual.nome}` : ""}</span>
                 `;
             }
 
@@ -1230,12 +1146,6 @@
 
         <script>
             window.addEventListener("DOMContentLoaded", () => {
-                const temaSalvo = localStorage.getItem("temaMapaDezenas");
-                const prefereEscuro = window.matchMedia(
-                    "(prefers-color-scheme: dark)",
-                ).matches;
-                aplicarTema(temaSalvo || (prefereEscuro ? "dark" : "light"));
-
                 Loterias.vincularSelect(
                     document.getElementById("loteria-select"),
                     mudarLoteria,

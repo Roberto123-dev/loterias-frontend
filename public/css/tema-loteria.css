@@ -11,7 +11,12 @@
  * --cor-loteria-texto   texto sobre --cor-loteria-fundo
  * --cor-loteria-numero  números não sorteados da grade (cor da loteria escurecida até
  *                       4,5:1 sobre --cor-loteria-clara — ex.: Timemania, Lotomania)
- * --fundo-pagina        fundo neutro claro das páginas (a cor da loteria se destaca)
+ * --cor-loteria-numero-texto  texto sobre --cor-loteria-numero (dezena sorteada)
+ * --cor-loteria-destaque      bordas e detalhes sem texto (no escuro, clareada até 3:1)
+ * --fundo-pagina        fundo neutro das páginas (a cor da loteria se destaca)
+ *
+ * Modo escuro: loterias.js põe data-bs-theme="dark" no <html>, só nas páginas com
+ * data-tema-pronto. As cores da loteria no escuro também vêm de lá (coresDoTema).
  */
 :root {
     --fundo-pagina: #f3f4f6;
@@ -21,4 +26,45 @@
     --cor-loteria-fundo: #930089;
     --cor-loteria-texto: #ffffff;
     --cor-loteria-numero: #930089;
+    --cor-loteria-numero-texto: #ffffff;
+    --cor-loteria-destaque: var(--cor-loteria);
+
+    /* Neutras */
+    --fundo-card: #ffffff;
+    --fundo-suave: #f8f9fa;
+    --borda: #e5e7eb;
+    --texto-forte: #1e1e2e;
+    --texto: #1f2937;
+    --texto-suave: #4b5563;
+    --input-fundo: #ffffff;
+    --input-borda: #d1d5db;
+    --tabela-linha: #e5e7eb;
+    --tabela-hover: #f8f9fa;
+    --sombra: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* --fundo-pagina e --fundo-card: iguais a FUNDO_PAGINA_ESCURO e FUNDO_CARD_ESCURO (loterias.js) */
+html[data-bs-theme="dark"] {
+    color-scheme: dark;
+
+    --fundo-pagina: #121212;
+    --fundo-card: #1e1e1e;
+    --fundo-suave: #2a2a2a;
+    --borda: #3f3f46;
+    --texto-forte: #f4f4f5;
+    --texto: #e5e7eb;
+    --texto-suave: #a1a1aa;
+    --input-fundo: #1e1e1e;
+    --input-borda: #71717a;
+    --tabela-linha: #3f3f46;
+    --tabela-hover: #2a2a2a;
+    --sombra: 0 4px 16px rgba(0, 0, 0, 0.5);
+
+    /* Bootstrap com a mesma paleta */
+    --bs-body-bg: #1e1e1e;
+    --bs-body-color: #e5e7eb;
+    --bs-secondary-color: #a1a1aa;
+    --bs-secondary-bg: #2a2a2a;
+    --bs-tertiary-bg: #2a2a2a;
+    --bs-border-color: #3f3f46;
 }

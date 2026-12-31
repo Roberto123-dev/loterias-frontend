@@ -708,6 +708,165 @@
         return cor;
     }
 
+    // ========== MODO CLARO / ESCURO ==========
+
+    // Padrão de quem nunca clicou no botão: false = sempre claro; true = segue o sistema
+    // (prefers-color-scheme). Só virar para true na Fase 6, com todas as páginas prontas.
+    const PADRAO_SEGUE_SISTEMA = false;
+
+    const CHAVE_TEMA = "tema"; // "claro" | "escuro"; gravada só no clique do botão (ou migrada do Mapa)
+    const CHAVE_TEMA_MAPA = "temaMapaDezenas"; // "light" | "dark"; tema antigo, só do Mapa das Dezenas
+    const FUNDO_PAGINA_ESCURO = "#121212"; // = --fundo-pagina no escuro (tema-loteria.css)
+    const FUNDO_CARD_ESCURO = "#1e1e1e"; // = --fundo-card no escuro (tema-loteria.css)
+    const CONTRASTE_MINIMO_DETALHE = 3; // bordas e ícones (WCAG 1.4.11)
+
+    const raiz = document.documentElement;
+    let temaAplicado = "claro";
+    let temaSessao = null; // escolha que não pôde ser gravada (localStorage bloqueado)
+
+    // Só páginas já convertidas (<html data-tema-pronto>) podem ficar escuras
+    function paginaTemTema() {
+        return raiz.hasAttribute("data-tema-pronto");
+    }
+
+    function lerTemaSalvo() {
+        if (temaSessao) return temaSessao;
+        try {
+            const v = localStorage.getItem(CHAVE_TEMA);
+            return v === "claro" || v === "escuro" ? v : null;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function temaDoSistema() {
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro";
+    }
+
+    // O Mapa antigo gravava o tema em toda visita, mesmo sem clique: só vale como escolha se for
+    // diferente do sistema. Nunca passa por cima de CHAVE_TEMA; a chave antiga é apagada.
+    function migrarTemaMapa() {
+        try {
+            const antigo = localStorage.getItem(CHAVE_TEMA_MAPA);
+            if (antigo === null) return;
+            const tema = antigo === "dark" ? "escuro" : antigo === "light" ? "claro" : null;
+            if (tema && !lerTemaSalvo() && tema !== temaDoSistema()) localStorage.setItem(CHAVE_TEMA, tema);
+            localStorage.removeItem(CHAVE_TEMA_MAPA);
+        } catch (e) {} // armazenamento bloqueado: nada a migrar
+    }
+
+    function resolverTema() {
+        if (!paginaTemTema()) return "claro";
+        const salvo = lerTemaSalvo();
+        if (salvo) return salvo;
+        return PADRAO_SEGUE_SISTEMA ? temaDoSistema() : "claro";
+    }
+
+    // Clareia a cor só o necessário para ter o contraste mínimo sobre todos os fundos
+    function clarearAte(cor, fundos, minimo) {
+        let resultado = cor;
+        let peso = 0;
+        while (fundos.some((f) => contraste(resultado, f) < minimo) && peso < 1) {
+            peso = Math.round((peso + 0.01) * 100) / 100;
+            resultado = misturar(cor, "#ffffff", peso);
+        }
+        return resultado;
+    }
+
+    /**
+     * Cores da loteria que mudam com o modo (as de coresTexto valem nos dois):
+     *   clara        fundo suave
+     *   escura       ícones e contorno de foco (no escuro = destaque)
+     *   numero       texto na cor da loteria: 4,5:1 sobre a clara, o card e a página
+     *   numeroTexto  texto sobre "numero" (dezena sorteada)
+     *   destaque     bordas e detalhes: no escuro, 3:1 sobre o card e a página
+     */
+    function coresDoTema(valor, tema = temaAplicado) {
+        const loteria = obter(valor) || LOTERIAS[LOTERIA_PADRAO];
+        if (tema !== "escuro") {
+            return {
+                clara: corClara(loteria),
+                escura: misturar(loteria.cor, "#000000", 0.25),
+                numero: corNumero(loteria.slug),
+                numeroTexto: "#ffffff",
+                destaque: loteria.cor,
+            };
+        }
+        const fundos = [FUNDO_CARD_ESCURO, FUNDO_PAGINA_ESCURO];
+        const clara = misturar(loteria.cor, FUNDO_CARD_ESCURO, 0.85);
+        const destaque = clarearAte(loteria.cor, fundos, CONTRASTE_MINIMO_DETALHE);
+        return {
+            clara,
+            escura: destaque,
+            numero: clarearAte(loteria.cor, [clara, ...fundos], CONTRASTE_MINIMO_NUMERO),
+            numeroTexto: "#000000",
+            destaque,
+        };
+    }
+
+    // data-bs-theme (Bootstrap + tema-loteria.css) e a cor da barra do navegador no celular.
+    // No claro não sobra nada: nem atributo nem meta.
+    function marcarModo() {
+        let meta = document.querySelector('meta[name="theme-color"]');
+        if (temaAplicado !== "escuro") {
+            raiz.removeAttribute("data-bs-theme");
+            if (meta) meta.remove();
+            return;
+        }
+        raiz.setAttribute("data-bs-theme", "dark");
+        if (!meta) {
+            meta = document.createElement("meta");
+            meta.name = "theme-color";
+            document.head.appendChild(meta);
+        }
+        meta.content = FUNDO_PAGINA_ESCURO;
+    }
+
+    // Reaplica se o tema mudou (clique, outra aba, botão Voltar) e dispara "tema-mudou"
+    function sincronizarTema() {
+        const tema = resolverTema();
+        if (tema === temaAplicado) return;
+        temaAplicado = tema;
+        marcarModo();
+        aplicarTema(raiz.getAttribute("data-loteria")); // a página pode usar outra que não a ativa
+        document.dispatchEvent(new CustomEvent("tema-mudou", { detail: { tema } }));
+    }
+
+    function temaAtual() {
+        return temaAplicado;
+    }
+
+    function alternarTema() {
+        if (!paginaTemTema()) return;
+        const novo = temaAplicado === "escuro" ? "claro" : "escuro";
+        try {
+            localStorage.setItem(CHAVE_TEMA, novo);
+            temaSessao = null;
+        } catch (e) {
+            temaSessao = novo; // vale só para esta página aberta
+        }
+        sincronizarTema();
+    }
+
+    function iniciarTema() {
+        if (!paginaTemTema()) return;
+        migrarTemaMapa();
+        temaAplicado = resolverTema();
+        marcarModo();
+
+        window.addEventListener("storage", (event) => {
+            if (event.key !== CHAVE_TEMA && event.key !== null) return; // null = clear()
+            temaSessao = null;
+            sincronizarTema();
+        });
+        window.addEventListener("pageshow", (event) => {
+            if (event.persisted) sincronizarTema(); // página restaurada pelo botão Voltar
+        });
+        if (PADRAO_SEGUE_SISTEMA) {
+            window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", sincronizarTema);
+        }
+    }
+
     // "da Lotofácil", "do Dia de Sorte"; com "em": "na Quina", "no Dia de Sorte"
     function comArtigo(valor, preposicao = "de") {
         const loteria = obter(valor);
@@ -719,14 +878,16 @@
     function aplicarTema(valor) {
         const loteria = obter(valor) || LOTERIAS[LOTERIA_PADRAO];
         const cores = coresTexto(loteria.slug);
-        const raiz = document.documentElement;
+        const doTema = coresDoTema(loteria.slug);
         raiz.setAttribute("data-loteria", loteria.slug);
         raiz.style.setProperty("--cor-loteria", loteria.cor);
-        raiz.style.setProperty("--cor-loteria-clara", corClara(loteria));
-        raiz.style.setProperty("--cor-loteria-escura", misturar(loteria.cor, "#000000", 0.25));
+        raiz.style.setProperty("--cor-loteria-clara", doTema.clara);
+        raiz.style.setProperty("--cor-loteria-escura", doTema.escura);
         raiz.style.setProperty("--cor-loteria-fundo", cores.fundo);
         raiz.style.setProperty("--cor-loteria-texto", cores.texto);
-        raiz.style.setProperty("--cor-loteria-numero", corNumero(loteria.slug));
+        raiz.style.setProperty("--cor-loteria-numero", doTema.numero);
+        raiz.style.setProperty("--cor-loteria-numero-texto", doTema.numeroTexto);
+        raiz.style.setProperty("--cor-loteria-destaque", doTema.destaque);
     }
 
     window.Loterias = {
@@ -759,10 +920,15 @@
         proximoSorteio,
         corTexto,
         coresTexto,
+        coresDoTema,
         comArtigo,
         aplicarTema,
+        paginaTemTema,
+        temaAtual,
+        alternarTema,
     };
 
     // Aplica já no <head>, antes da pintura
+    iniciarTema();
     aplicarTema(ativaAtual);
 })();

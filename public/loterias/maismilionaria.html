@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" class="com-menu-lateral">
+<html lang="pt-BR" class="com-menu-lateral" data-tema-pronto>
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -27,7 +27,7 @@
 
             /* Header */
             header {
-                background: white;
+                background: var(--fundo-card, #ffffff);
                 border-radius: 5px;
                 padding: 15px;
                 margin-bottom: 20px;
@@ -79,7 +79,7 @@
 
             /* Tabela */
             .tabela-container {
-                background: white;
+                background: var(--fundo-card, #ffffff);
                 border-radius: 5px;
                 padding: 15px;
                 box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
@@ -125,7 +125,7 @@
             }
 
             .card-concurso {
-                background: #fff;
+                background: var(--fundo-card, #ffffff);
                 border-radius: 12px;
                 padding: 15px;
                 box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
@@ -157,6 +157,48 @@
                 color: #2e7d32;
                 text-transform: uppercase;
                 margin: 4px 0 6px;
+            }
+
+            /* ============= MODO ESCURO (igual nas 8 páginas de resultados) ============= */
+            html[data-bs-theme="dark"] body {
+                background: var(--fundo-pagina);
+                color: var(--texto);
+            }
+
+            html[data-bs-theme="dark"] header,
+            html[data-bs-theme="dark"] .tabela-container {
+                box-shadow: var(--sombra);
+            }
+
+            html[data-bs-theme="dark"] h1,
+            html[data-bs-theme="dark"] .card-header {
+                color: var(--cor-loteria-numero);
+            }
+
+            html[data-bs-theme="dark"] .subtitle,
+            html[data-bs-theme="dark"] .loading {
+                color: var(--texto-suave);
+            }
+
+            /* O fundo de Quina, Lotofácil e Dupla Sena quase some no cartão */
+            html[data-bs-theme="dark"] .btn-voltar {
+                background: var(--cor-loteria-fundo);
+                color: var(--cor-loteria-texto);
+                box-shadow: 0 0 0 1px var(--cor-loteria-destaque);
+            }
+
+            /* Cards e painel têm o mesmo fundo; o 1º card já tem a borda da loteria */
+            html[data-bs-theme="dark"] .card-concurso {
+                box-shadow: none;
+            }
+
+            html[data-bs-theme="dark"] .card-concurso:not(:first-child) {
+                box-shadow: 0 0 0 1px var(--borda);
+            }
+            /* ============= FIM DO MODO ESCURO COMUM ============= */
+
+            html[data-bs-theme="dark"] .trevos-titulo {
+                color: #81c784;
             }
         </style>
         <!-- Menu lateral compartilhado + tema da loteria ativa -->

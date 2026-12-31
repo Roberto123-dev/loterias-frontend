@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" class="com-menu-lateral">
+<html lang="pt-BR" class="com-menu-lateral" data-tema-pronto>
 
 <head>
     <meta charset="UTF-8" />
@@ -68,6 +68,11 @@
             text-decoration: none;
         }
 
+        /* No escuro, o fundo da Lotofácil quase some no cartão: a borda clareada o destaca */
+        html[data-bs-theme="dark"] .botao {
+            border-color: var(--cor-loteria-destaque);
+        }
+
         .botao:hover {
             opacity: 0.9;
         }
@@ -95,6 +100,12 @@
             background: var(--bs-body-bg);
             color: var(--bs-body-color);
             font-size: 1rem;
+        }
+
+        /* No escuro, a borda dos cartões é fraca demais para um campo (3:1) */
+        html[data-bs-theme="dark"] .filtros input,
+        html[data-bs-theme="dark"] .filtros select {
+            border-color: var(--input-borda);
         }
 
         .atalhos-intervalo {
