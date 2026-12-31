@@ -295,6 +295,11 @@ html[data-bs-theme="dark"].com-menu-lateral body {
     border-top-color: var(--cor-loteria-destaque);
 }
 
+/* No celular, o fundo de Quina, Lotofácil e Dupla Sena quase some na página */
+html[data-bs-theme="dark"].com-menu-lateral .btn-menu-flutuante {
+    box-shadow: 0 0 0 1px var(--cor-loteria-destaque), 2px 2px 8px rgba(0, 0, 0, 0.3);
+}
+
 /* ============= MOBILE ============= */
 .mobile-backdrop {
     display: none;
