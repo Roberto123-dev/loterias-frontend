@@ -520,10 +520,11 @@
 
     @media (max-width: 360px) {
       .volante-grid.cols-10 {
-        grid-template-columns: repeat(10, 1fr);
+        grid-template-columns: repeat(10, minmax(0, 1fr));
         gap: 2px;
         max-width: 360px;
         margin: 0 auto;
+        padding: 0;
       }
 
       .volante-grid.cols-5 {
@@ -538,8 +539,10 @@
       }
 
       .volante-grid.cols-10 .numero-btn {
-        width: 40px;
-        height: 40px;
+        /* divide a largura da tela: 10 botões de 40px não cabem */
+        width: 100%;
+        height: auto;
+        min-height: 0;
         font-size: 0.78rem;
         margin: auto;
         padding: 0;
