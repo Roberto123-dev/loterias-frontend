@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" class="com-menu-lateral">
+<html lang="pt-BR" class="com-menu-lateral" data-tema-pronto>
 
 <head>
   <meta charset="UTF-8" />
@@ -84,7 +84,7 @@
     }
 
     .form-container {
-      background: white;
+      background: var(--fundo-card, #ffffff);
       border-radius: 5px;
       padding: 30px;
       margin-bottom: 20px;
@@ -208,7 +208,7 @@
     .trevo-btn {
       aspect-ratio: 1;
       border: 2px solid #4caf50;
-      background: white;
+      background: var(--input-fundo, #ffffff);
       border-radius: 50%;
       font-size: 1.2rem;
       font-weight: bold;
@@ -271,7 +271,7 @@
       max-width: 100%;
       /* não estoura a célula */
       border: 2px solid #ddd;
-      background: white;
+      background: var(--input-fundo, #ffffff);
       border-radius: 50%;
       font-size: 0.9rem;
       font-weight: bold;
@@ -575,6 +575,86 @@
         font-size: 0.85rem;
       }
     }
+
+    /* ============= MODO ESCURO ============= */
+    html[data-bs-theme="dark"] body {
+      color: var(--texto);
+    }
+
+    html[data-bs-theme="dark"] header {
+      background: var(--fundo-card);
+    }
+
+    html[data-bs-theme="dark"] .form-group label {
+      color: var(--texto);
+    }
+
+    html[data-bs-theme="dark"] .form-group select {
+      background: var(--input-fundo);
+      color: var(--texto);
+      border-color: var(--input-borda);
+    }
+
+    html[data-bs-theme="dark"] .form-group select:focus {
+      border-color: var(--cor-loteria-destaque);
+    }
+
+    html[data-bs-theme="dark"] .info-box {
+      background: var(--fundo-pagina);
+    }
+
+    html[data-bs-theme="dark"] .info-box p {
+      color: var(--texto-suave);
+    }
+
+    /* Roxo escurecido: o branco sobre #667eea fica abaixo de 4,5:1 */
+    html[data-bs-theme="dark"] .contador,
+    html[data-bs-theme="dark"] .btn-conferir {
+      background: linear-gradient(135deg, #5467c0 0%, #764ba2 100%);
+    }
+
+    html[data-bs-theme="dark"] .btn-conferir:not(:disabled):not(:hover) {
+      box-shadow: 0 0 0 1px #667eea;
+    }
+
+    html[data-bs-theme="dark"] .btn-conferir:disabled {
+      background: #3f3f46;
+      color: var(--texto-suave);
+    }
+
+    html[data-bs-theme="dark"] .btn-limpar {
+      box-shadow: 0 0 0 1px var(--input-borda);
+    }
+
+    html[data-bs-theme="dark"] .trevos-info,
+    html[data-bs-theme="dark"] .trevo-btn:hover:not(.selecionado) {
+      background: #1b3a1e;
+    }
+
+    html[data-bs-theme="dark"] .trevos-info p {
+      color: #81c784;
+    }
+
+    html[data-bs-theme="dark"] .trevo-btn.selecionado {
+      color: #000000;
+    }
+
+    html[data-bs-theme="dark"] .numero-btn {
+      border-color: var(--input-borda);
+      color: var(--texto);
+    }
+
+    html[data-bs-theme="dark"] .numero-btn:hover:not(.selecionado) {
+      background: var(--fundo-suave);
+      border-color: #667eea;
+    }
+
+    /* Igual à dezena sorteada das grades */
+    html[data-bs-theme="dark"] .numero-btn.selecionado {
+      background: var(--cor-loteria-numero);
+      border-color: var(--cor-loteria-numero);
+      color: var(--cor-loteria-numero-texto);
+    }
   </style>
     <!-- Menu lateral compartilhado + tema da loteria ativa -->
     <link rel="stylesheet" href="/css/tema-loteria.css" />
@@ -774,11 +854,6 @@
       trevosSelecionados = []; // ⭐ RESET TREVOS
       qtdMinimaAtual = loteriaAtual.qtdMin;
       qtdMaximaAtual = loteriaAtual.qtdMax;
-
-      document.documentElement.style.setProperty(
-        "--cor-loteria",
-        loteriaAtual.cor,
-      );
 
       document.getElementById("info-titulo").textContent =
         `📋 ${loteriaAtual.nome}`;

@@ -77,6 +77,7 @@ function mudarLoteria() {
     const select = document.getElementById("loteria-select");
     const id = select.value;
     const titulo = document.getElementById("titulo-loteria");
+    if (titulo) titulo.classList.toggle("sem-loteria", !id); // cor no CSS
 
     if (!id) {
         document.getElementById("btn-atualizar").disabled = true;
@@ -84,7 +85,7 @@ function mudarLoteria() {
 
         if (titulo) {
             titulo.innerHTML = `
-                <i class="bi bi-fire" style="color:#667eea;"></i>
+                <i class="bi bi-fire"></i>
                 Ciclo das Dezenas
             `;
         }
@@ -95,14 +96,9 @@ function mudarLoteria() {
 
     loteriaAtual = LOTERIAS_CONFIG[id];
 
-    document.documentElement.style.setProperty(
-        "--cor-loteria",
-        loteriaAtual.cor
-    );
-
     if (titulo) {
         titulo.innerHTML = `
-            <i class="bi bi-fire" style="color:${loteriaAtual.cor};"></i>
+            <i class="bi bi-fire"></i>
             Ciclo das Dezenas – ${loteriaAtual.nome}
         `;
     }

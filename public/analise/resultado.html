@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="com-menu-lateral">
+<html lang="pt-BR" class="com-menu-lateral" data-tema-pronto>
 
 <head>
   <meta charset="UTF-8" />
@@ -36,7 +36,7 @@
 
     /* Header */
     header {
-      background: white;
+      background: var(--fundo-card, #ffffff);
       border-radius: 0;
       padding: 10px 20px;
       margin: 0;
@@ -77,7 +77,7 @@
 
     /* Jogo Consultado */
     .jogo-consultado {
-      background: white;
+      background: var(--fundo-card, #ffffff);
       border-radius: 5px;
       padding: 20px;
       margin-bottom: 15px;
@@ -118,7 +118,7 @@
 
     /* Resumo */
     .resumo-container {
-      background: white;
+      background: var(--fundo-card, #ffffff);
       border-radius: 5px;
       padding: 15px;
       margin-bottom: 20px;
@@ -147,7 +147,7 @@
     }
 
     .resumo-qtd {
-      background: #ffffff;
+      background: var(--fundo-card, #ffffff);
       color: #333;
       font-size: 1rem;
       padding: 1px 0;
@@ -162,7 +162,7 @@
 
     /* Detalhes */
     .detalhes-container {
-      background: white;
+      background: var(--fundo-card, #ffffff);
       border-radius: 5px;
       padding: 15px;
       margin-bottom: 20px;
@@ -176,11 +176,11 @@
     }
 
     .concurso-card {
-      background: #f8f9fa;
+      background: var(--fundo-suave, #f8f9fa);
       border-radius: 10px;
       padding: 20px;
       margin-bottom: 15px;
-      border-left: 5px solid var(--cor-loteria, #667eea);
+      border-left: 5px solid var(--cor-loteria-destaque, #667eea);
     }
 
     .concurso-header {
@@ -268,7 +268,7 @@
     }
 
     .erro-container {
-      background: white;
+      background: var(--fundo-card, #ffffff);
       border-radius: 15px;
       padding: 40px;
       text-align: center;
@@ -294,7 +294,7 @@
     .sorteio-bloco + .sorteio-bloco {
       margin-top: 14px;
       padding-top: 14px;
-      border-top: 1px dashed #d1d5db;
+      border-top: 1px dashed var(--input-borda, #d1d5db);
     }
 
     .sorteio-titulo {
@@ -309,7 +309,7 @@
 
     .sorteio-titulo .acertos-sorteio {
       font-weight: 600;
-      color: #4b5563;
+      color: var(--texto-suave, #4b5563);
     }
 
     .extra-linha {
@@ -340,6 +340,10 @@
       font-size: 0.8rem;
       font-weight: 700;
       margin-bottom: 4px;
+    }
+
+    .aviso-total {
+      color: #666;
     }
 
     /* Responsivo */
@@ -373,6 +377,69 @@
       .concurso-card {
         padding: 15px;
       }
+    }
+
+    /* ============= MODO ESCURO ============= */
+    html[data-bs-theme="dark"] body {
+      color: var(--texto);
+    }
+
+    /* "header h1": os h1 dos cartões ficam em --texto */
+    html[data-bs-theme="dark"] header h1,
+    html[data-bs-theme="dark"] .concurso-numero {
+      color: var(--cor-loteria-numero);
+    }
+
+    html[data-bs-theme="dark"] .jogo-consultado h1,
+    html[data-bs-theme="dark"] .resumo-container h1,
+    html[data-bs-theme="dark"] .resumo-qtd,
+    html[data-bs-theme="dark"] .detalhes-container h2,
+    html[data-bs-theme="dark"] .sorteio-titulo,
+    html[data-bs-theme="dark"] .extra-linha {
+      color: var(--texto);
+    }
+
+    html[data-bs-theme="dark"] .jogo-consultado-info,
+    html[data-bs-theme="dark"] .loading,
+    html[data-bs-theme="dark"] .aviso-total {
+      color: var(--texto-suave);
+    }
+
+    /* Roxo escurecido: o branco sobre #667eea fica abaixo de 4,5:1 */
+    html[data-bs-theme="dark"] .btn-voltar {
+      background: #5467c0;
+    }
+
+    /* Igual à dezena sorteada das grades */
+    html[data-bs-theme="dark"] .bola-jogo,
+    html[data-bs-theme="dark"] .resumo-item {
+      background: var(--cor-loteria-numero);
+      color: var(--cor-loteria-numero-texto);
+    }
+
+    html[data-bs-theme="dark"] .concurso-card {
+      background: var(--fundo-card);
+      box-shadow: 0 0 0 1px var(--borda);
+    }
+
+    html[data-bs-theme="dark"] .bola-sorteada {
+      background: var(--fundo-suave);
+      color: var(--texto);
+    }
+
+    html[data-bs-theme="dark"] .acertos-badge,
+    html[data-bs-theme="dark"] .bola-sorteada.acertou {
+      background: #4caf50;
+      color: #000000;
+    }
+
+    html[data-bs-theme="dark"] .faixa-badge {
+      background: #453808;
+      color: #fde68a;
+    }
+
+    html[data-bs-theme="dark"] .extra-acertou {
+      color: #81c784;
     }
   </style>
     <!-- Menu lateral compartilhado + tema da loteria ativa -->
@@ -458,8 +525,9 @@
         // 🔥 MUITO IMPORTANTE: remover para não reutilizar
         localStorage.removeItem("conferencia_jogo");
 
-        // Aplicar cor da loteria
-        document.documentElement.style.setProperty("--cor-loteria", jogo.cor);
+        // Cores da loteria conferida (com contraste), já durante a busca
+        const slug = Loterias.normalizarSlug(jogo.loteria || String(jogo.endpoint || "").replace(/^\//, ""));
+        if (slug) Loterias.aplicarTema(slug);
         document.getElementById(
           "titulo-loteria"
         ).textContent = `Resultado - ${jogo.nomeLoteria}`;
@@ -468,8 +536,6 @@
         const concursos = await buscarHistoricoCompleto(jogo.endpoint);
 
         // Processar resultados (regras oficiais em /js/loterias.js)
-        const slug = Loterias.normalizarSlug(jogo.loteria || String(jogo.endpoint || "").replace(/^\//, ""));
-        if (slug) Loterias.aplicarTema(slug); // cores da loteria conferida (com contraste)
         const resultados = conferirAcertos(slug, jogo, concursos);
 
         // Mostrar resultado
@@ -683,7 +749,7 @@
         const aviso = document.createElement("div");
         aviso.style.textAlign = "center";
         aviso.style.padding = "20px";
-        aviso.style.color = "#666";
+        aviso.className = "aviso-total";
         aviso.textContent = `Mostrando os primeiros ${LIMITE_RESULTADOS_EXIBIDOS} resultados. Total de concursos com acertos: ${resultados.length}`;
         concursosList.appendChild(aviso);
       }
