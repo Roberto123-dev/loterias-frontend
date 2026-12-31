@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" class="com-menu-lateral">
+<html lang="pt-BR" class="com-menu-lateral" data-tema-pronto>
 
 <head>
   <meta charset="UTF-8" />
@@ -25,7 +25,7 @@
     }
 
     header {
-      background: white;
+      background: var(--fundo-card, #ffffff);
       border-radius: 5px;
       padding: 20px;
       margin-bottom: 20px;
@@ -57,7 +57,7 @@
     }
 
     .card {
-      background: white;
+      background: var(--fundo-card, #ffffff);
       border-radius: 5px;
       padding: 20px;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
@@ -205,6 +205,55 @@
 
     .bolinha.atraso {
       background: linear-gradient(135deg, #9775fa, #5f3dc4);
+    }
+
+    .barra-temperatura {
+      background: #eee;
+    }
+
+    /* ============= MODO ESCURO ============= */
+    html[data-bs-theme="dark"] body {
+      color: var(--texto);
+    }
+
+    /* Roxo escurecido: o branco sobre #667eea fica abaixo de 4,5:1 */
+    html[data-bs-theme="dark"] .btn-voltar {
+      background: #5467c0;
+    }
+
+    /* Contorno: sem ele, o balão some sobre o cartão */
+    html[data-bs-theme="dark"] .tooltip-text {
+      background: var(--fundo-suave);
+      box-shadow: 0 0 0 1px var(--input-borda);
+    }
+
+    html[data-bs-theme="dark"] .tooltip-text::after {
+      border-bottom-color: var(--input-borda);
+    }
+
+    html[data-bs-theme="dark"] .linha-estat {
+      border-color: var(--tabela-linha);
+    }
+
+    html[data-bs-theme="dark"] .linha-estat .dados {
+      color: var(--texto-suave);
+    }
+
+    html[data-bs-theme="dark"] .barra-temperatura {
+      background: var(--fundo-suave);
+    }
+
+    /* Só a ponta escura de cada degradê: na clara, o branco fica abaixo de 4,5:1 */
+    html[data-bs-theme="dark"] .bolinha.forte {
+      background: #c92a2a;
+    }
+
+    html[data-bs-theme="dark"] .bolinha.fraca {
+      background: #1864ab;
+    }
+
+    html[data-bs-theme="dark"] .bolinha.atraso {
+      background: #5f3dc4;
     }
   </style>
     <!-- Menu lateral compartilhado + tema da loteria ativa -->
@@ -417,7 +466,7 @@
           ❄️ <strong>Frias:</strong> ${temp.frias} (${temp.pctF}%)
 
           <div style="margin-top:12px">
-            <div style="height:10px; background:#eee; border-radius:5px; overflow:hidden;">
+            <div class="barra-temperatura" style="height:10px; border-radius:5px; overflow:hidden;">
               <div style="width:${temp.pctQ}%; background:#ff5c8a; height:100%; float:left;"></div>
               <div style="width:${temp.pctM}%; background:#ffd166; height:100%; float:left;"></div>
               <div style="width:${temp.pctF}%; background:#4dabf7; height:100%; float:left;"></div>

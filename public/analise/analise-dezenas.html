@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="com-menu-lateral">
+<html lang="pt-BR" class="com-menu-lateral" data-tema-pronto>
 
 <head>
     <meta charset="UTF-8">
@@ -18,7 +18,7 @@
         }
 
         header {
-            background: white;
+            background: var(--fundo-card, #ffffff);
             padding: 15px 20px;
             display: flex;
             justify-content: space-between;
@@ -34,7 +34,7 @@
         .container {
             max-width: 960px;
             margin: 20px auto;
-            background: white;
+            background: var(--fundo-card, #ffffff);
             padding: 20px;
             border-radius: 12px;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
@@ -108,6 +108,48 @@
             text-align: center;
             padding: 20px;
             display: none;
+        }
+
+        /* ============= MODO ESCURO ============= */
+        html[data-bs-theme="dark"] body,
+        html[data-bs-theme="dark"] .nota-unidade {
+            color: var(--texto);
+        }
+
+        html[data-bs-theme="dark"] .input-area select,
+        html[data-bs-theme="dark"] .input-area input {
+            background: var(--input-fundo);
+            color: var(--texto);
+            border-color: var(--input-borda);
+        }
+
+        html[data-bs-theme="dark"] .input-area input::placeholder {
+            color: var(--texto-suave);
+        }
+
+        /* Roxo escurecido: o branco sobre #667eea fica abaixo de 4,5:1 */
+        html[data-bs-theme="dark"] .input-area button {
+            background: #5467c0;
+        }
+
+        html[data-bs-theme="dark"] .input-area button:hover {
+            background: #4b55c4;
+            box-shadow: 0 0 0 1px #667eea;
+        }
+
+        html[data-bs-theme="dark"] th,
+        html[data-bs-theme="dark"] td {
+            border-color: var(--tabela-linha);
+        }
+
+        html[data-bs-theme="dark"] th {
+            background: var(--fundo-suave);
+        }
+
+        /* Igual à dezena sorteada das grades */
+        html[data-bs-theme="dark"] .bolinha {
+            background: var(--cor-loteria-numero);
+            color: var(--cor-loteria-numero-texto);
         }
     </style>
     <!-- Menu lateral compartilhado + tema da loteria ativa -->
