@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="com-menu-lateral">
+<html lang="pt-BR" class="com-menu-lateral" data-tema-pronto>
 
 <head>
     <meta charset="UTF-8" />
@@ -57,7 +57,7 @@
 
         /* Header */
         header {
-            background: white;
+            background: var(--fundo-card, #ffffff);
             border-radius: 0;
             padding: 10px 20px;
             margin: 0;
@@ -133,6 +133,29 @@
 
         .table-responsive {
             overflow-x: auto;
+        }
+
+        /* ============= MODO ESCURO ============= */
+        /* Roxo escurecido: o branco sobre #667eea fica abaixo de 4,5:1 */
+        html[data-bs-theme="dark"] .btn-voltar {
+            background: #5467c0;
+        }
+
+        html[data-bs-theme="dark"] .nota-base {
+            color: var(--texto);
+        }
+
+        /* O .table-light do Bootstrap continua claro no escuro */
+        html[data-bs-theme="dark"] .table-light {
+            --bs-table-bg: var(--fundo-suave);
+            --bs-table-color: var(--texto);
+            --bs-table-border-color: var(--tabela-linha);
+        }
+
+        /* Igual à dezena sorteada das grades */
+        html[data-bs-theme="dark"] .dezena {
+            background-color: var(--cor-loteria-numero);
+            color: var(--cor-loteria-numero-texto);
         }
     </style>
     <!-- Menu lateral compartilhado + tema da loteria ativa -->

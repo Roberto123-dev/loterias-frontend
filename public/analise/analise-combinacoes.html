@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="com-menu-lateral">
+<html lang="pt-BR" class="com-menu-lateral" data-tema-pronto>
 
 <head>
     <meta charset="UTF-8" />
@@ -59,7 +59,7 @@
 
         /* Header */
         header {
-            background: white;
+            background: var(--fundo-card, #ffffff);
             border-radius: 0;
             padding: 10px 20px;
             margin: 0;
@@ -93,11 +93,33 @@
         }
 
         .container-fluid {
-            background: white;
+            background: var(--fundo-card, #ffffff);
             border-radius: 5px;
             padding: 10px;
             margin-bottom: 20px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ============= MODO ESCURO ============= */
+        /* Roxo escurecido: o branco sobre #667eea fica abaixo de 4,5:1 */
+        html[data-bs-theme="dark"] .btn-voltar {
+            background: #5467c0;
+        }
+
+        html[data-bs-theme="dark"] .form-control:not(:focus),
+        html[data-bs-theme="dark"] .form-select:not(:focus) {
+            border-color: var(--input-borda);
+        }
+
+        /* Com o mouse ou clicado, o azul do Bootstrap escurece e quase some no cartão */
+        html[data-bs-theme="dark"] .btn-primary {
+            --bs-btn-hover-border-color: #3d8bfd;
+            --bs-btn-active-border-color: #3d8bfd;
+        }
+
+        /* Vermelho clareado: o do Bootstrap tem 3,68:1 sobre o cartão */
+        html[data-bs-theme="dark"] #avisoLimite {
+            --bs-danger-rgb: 234, 134, 143;
         }
     </style>
     <!-- Menu lateral compartilhado + tema da loteria ativa -->
