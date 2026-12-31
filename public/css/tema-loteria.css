@@ -27,7 +27,7 @@
     --cor-loteria-texto: #ffffff;
     --cor-loteria-numero: #930089;
     --cor-loteria-numero-texto: #ffffff;
-    --cor-loteria-destaque: #930089;
+    --cor-loteria-destaque: var(--cor-loteria);
 
     /* Neutras */
     --fundo-card: #ffffff;

@@ -714,7 +714,8 @@
     // (prefers-color-scheme). Só virar para true na Fase 6, com todas as páginas prontas.
     const PADRAO_SEGUE_SISTEMA = false;
 
-    const CHAVE_TEMA = "tema"; // "claro" | "escuro"; gravada só no clique do botão
+    const CHAVE_TEMA = "tema"; // "claro" | "escuro"; gravada só no clique do botão (ou migrada do Mapa)
+    const CHAVE_TEMA_MAPA = "temaMapaDezenas"; // "light" | "dark"; tema antigo, só do Mapa das Dezenas
     const FUNDO_PAGINA_ESCURO = "#121212"; // = --fundo-pagina no escuro (tema-loteria.css)
     const FUNDO_CARD_ESCURO = "#1e1e1e"; // = --fundo-card no escuro (tema-loteria.css)
     const CONTRASTE_MINIMO_DETALHE = 3; // bordas e ícones (WCAG 1.4.11)
@@ -738,13 +739,27 @@
         }
     }
 
+    function temaDoSistema() {
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro";
+    }
+
+    // O Mapa antigo gravava o tema em toda visita, mesmo sem clique: só vale como escolha se for
+    // diferente do sistema. Nunca passa por cima de CHAVE_TEMA; a chave antiga é apagada.
+    function migrarTemaMapa() {
+        try {
+            const antigo = localStorage.getItem(CHAVE_TEMA_MAPA);
+            if (antigo === null) return;
+            const tema = antigo === "dark" ? "escuro" : antigo === "light" ? "claro" : null;
+            if (tema && !lerTemaSalvo() && tema !== temaDoSistema()) localStorage.setItem(CHAVE_TEMA, tema);
+            localStorage.removeItem(CHAVE_TEMA_MAPA);
+        } catch (e) {} // armazenamento bloqueado: nada a migrar
+    }
+
     function resolverTema() {
         if (!paginaTemTema()) return "claro";
         const salvo = lerTemaSalvo();
         if (salvo) return salvo;
-        const sistemaEscuro =
-            PADRAO_SEGUE_SISTEMA && window.matchMedia("(prefers-color-scheme: dark)").matches;
-        return sistemaEscuro ? "escuro" : "claro";
+        return PADRAO_SEGUE_SISTEMA ? temaDoSistema() : "claro";
     }
 
     // Clareia a cor só o necessário para ter o contraste mínimo sobre todos os fundos
@@ -835,6 +850,7 @@
 
     function iniciarTema() {
         if (!paginaTemTema()) return;
+        migrarTemaMapa();
         temaAplicado = resolverTema();
         marcarModo();
 

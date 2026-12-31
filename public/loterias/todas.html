@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-tema-pronto>
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -45,11 +45,11 @@
                 gap: 10px;
                 padding: 20px 18px 16px;
                 border-radius: 14px;
-                background: white;
-                color: #1e1e2e;
+                background: var(--fundo-card, #ffffff);
+                color: var(--texto-forte, #1e1e2e);
                 text-decoration: none;
                 overflow: hidden;
-                box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+                box-shadow: var(--sombra, 0 4px 16px rgba(0, 0, 0, 0.12));
                 transition: transform 0.25s, box-shadow 0.25s;
             }
 
@@ -66,7 +66,7 @@
             .card-loteria:hover {
                 transform: translateY(-4px);
                 box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
-                color: #1e1e2e;
+                color: var(--texto-forte, #1e1e2e);
             }
 
             .card-loteria.ativa {
@@ -150,6 +150,22 @@
                 text-align: center;
                 padding: 40px;
             }
+
+            /* ============= MODO ESCURO ============= */
+            html[data-bs-theme="dark"] .intro,
+            html[data-bs-theme="dark"] .aviso {
+                color: var(--texto);
+            }
+
+            html[data-bs-theme="dark"] .card-concurso,
+            html[data-bs-theme="dark"] .card-rotulo,
+            html[data-bs-theme="dark"] .card-proximo {
+                color: var(--texto-suave);
+            }
+
+            html[data-bs-theme="dark"] .card-proximo.proximo-hoje {
+                color: #4ade80;
+            }
         </style>
     </head>
 
@@ -179,8 +195,12 @@
                 const ativa = loteria.slug === Loterias.ativa();
                 const href = Loterias.urlFerramenta("inicio", loteria.slug);
                 const cores = Loterias.coresTexto(loteria.slug);
+                // loterias.js antigo em cache não tem coresDoTema: usa a cor original
+                const destaque = Loterias.coresDoTema
+                    ? Loterias.coresDoTema(loteria.slug).destaque
+                    : loteria.cor;
                 // --cor-card: borda/contorno; --cor-card-fundo/texto: selo "Loteria ativa" (tem texto)
-                const estilo = `--cor-card: ${loteria.cor}; --cor-card-fundo: ${cores.fundo}; --cor-card-texto: ${cores.texto}`;
+                const estilo = `--cor-card: ${destaque}; --cor-card-fundo: ${cores.fundo}; --cor-card-texto: ${cores.texto}`;
 
                 if (!resultado) {
                     return `
@@ -269,6 +289,9 @@
 
             // Troca pelo seletor do menu: destaca o card da nova loteria ativa
             document.addEventListener("loteria-ativa-mudou", renderizar);
+
+            // Botão claro/escuro: redesenha com os dados já carregados (a --cor-card é inline)
+            document.addEventListener("tema-mudou", renderizar);
 
             window.addEventListener("DOMContentLoaded", () => {
                 carregarResultados();
